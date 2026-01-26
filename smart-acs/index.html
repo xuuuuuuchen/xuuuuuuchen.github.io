@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART-ACS - QMUL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #F5F7FA;
+            height: 100vh;
+            padding: 10px;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 15px;
+            max-width: 1600px;
+            width: 100%;
+            height: calc(100vh - 20px);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .title-container {
+            text-align: center;
+            background: #0039AB;
+            margin: 0 -15px 8px -15px;
+            padding: 10px 15px;
+            flex-shrink: 0;
+        }
+
+        .title-main {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .title-sub {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .three-column-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            color: #666;
+            font-weight: 400;
+            font-size: 12px;
+            letter-spacing: 0;
+        }
+
+        select {
+            width: 100%;
+            padding: 6px 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #1a1a1a;
+            font-weight: 600;
+            background-color: #fff;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        select:hover {
+            border-color: #0039AB;
+            background-color: #fff;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #0039AB;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(0, 57, 171, 0.15);
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 6px 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #1a1a1a;
+            font-weight: 600;
+            background-color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:hover {
+            border-color: #0039AB;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #0039AB;
+            box-shadow: 0 0 0 3px rgba(0, 57, 171, 0.15);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 2;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(to right, #0039AB 0%, #0039AB var(--value-percent, 50%), #e0e0e0 var(--value-percent, 50%), #e0e0e0 100%);
+            border-radius: 3px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .slider-container .slider-value {
+            flex: 1;
+            min-width: 60px;
+        }
+
+        /* Toggle Switch Styles */
+        .form-group-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .form-group-toggle > label {
+            margin-bottom: 0;
+            flex: 1;
+        }
+
+        .form-group-inline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .form-group-inline > label {
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+
+        .form-group-inline > select {
+            flex: 1;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #0039AB;
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(20px);
+        }
+
+        .toggle-label {
+            font-size: 11px;
+            color: #333;
+            font-weight: 700;
+            margin-left: 8px;
+            min-width: 28px;
+            text-align: right;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #0039AB;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: transform 0.1s ease;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .slider-container input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: #0039AB;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider-value {
+            width: 65px;
+            padding: 4px 8px;
+            background: #0039AB;
+            color: white;
+            border: 2px solid #0039AB;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            -moz-appearance: textfield;
+        }
+
+        .slider-value::-webkit-outer-spin-button,
+        .slider-value::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .slider-value:focus {
+            outline: none;
+            background: white;
+            color: #0039AB;
+        }
+
+        /* Sub-section headers for grouping */
+        .subsection-header {
+            font-size: 11px;
+            font-weight: 600;
+            color: #0039AB;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 12px 0 8px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e0e0e0;
+            grid-column: 1 / -1;
+        }
+
+        .subsection-header:first-of-type {
+            margin-top: 0;
+        }
+
+        .run-button {
+            width: 100%;
+            padding: 12px 20px;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #0039AB 0%, #0039AB 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .run-button:hover {
+            background: linear-gradient(135deg, #0039AB 0%, #0039AB 100%);
+            box-shadow: 0 4px 15px rgba(0, 57, 171, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .run-button:active {
+            transform: translateY(0);
+        }
+
+        .run-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ECG Upload Section */
+        .ecg-section {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #e0e0e0;
+        }
+
+        .ecg-upload-box {
+            border: 2px dashed #d0d0d0;
+            border-radius: 6px;
+            background: #fafafa;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ecg-upload-box:hover {
+            border-color: #bbb;
+            background: #f5f5f5;
+        }
+
+        .ecg-upload-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            gap: 2px;
+        }
+
+        .ecg-button-disabled {
+            background: #9e9e9e !important;
+            opacity: 0.7;
+        }
+
+        .column {
+            overflow-y: auto;
+            padding: 10px;
+            border-radius: 10px;
+            min-height: 0;
+        }
+
+        .variable-group {
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .variable-group h2 {
+            color: #0039AB;
+            font-size: 16px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .results-section {
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .results-subsection {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .results-subsection.model-results {
+            flex: 2;
+            min-height: 110px;
+        }
+
+        .results-subsection.clinical-results {
+            flex: 1;
+            min-height: 80px;
+        }
+
+        /* Simple Progress Bar Styles */
+        .probability-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 4px 0;
+        }
+
+        .prob-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prob-label {
+            min-width: 70px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .prob-bar-container {
+            flex: 1;
+            height: 18px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .prob-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .prob-bar.yes { background: #0039AB; }
+        .prob-bar.no { background: #9e9e9e; }
+        .prob-bar.discharge { background: #7DD899; }
+        .prob-bar.medical { background: #FFE082; }
+        .prob-bar.invasive { background: #EF9A9A; }
+
+        .prob-row-highlight .prob-label {
+            font-weight: 700;
+            color: #000;
+        }
+
+        .prob-row-highlight .prob-value {
+            font-weight: 800;
+            font-size: 15px;
+            color: #000;
+        }
+
+        .prob-row-highlight .prob-bar-container {
+            height: 20px;
+        }
+
+        .prob-value {
+            min-width: 45px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+            text-align: right;
+        }
+
+        /* Input with unit suffix */
+        .input-with-unit {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-with-unit .slider-value {
+            padding-right: 45px;
+        }
+
+        .input-unit {
+            position: absolute;
+            right: 8px;
+            font-size: 10px;
+            color: #999;
+            pointer-events: none;
+        }
+
+        .results-subsection h3 {
+            color: #0039AB;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #d0d5dd;
+            flex-shrink: 0;
+        }
+
+        .results-box {
+            background: #ffffff;
+            border-radius: 6px;
+            padding: 8px;
+            color: #333;
+            font-size: 11px;
+            line-height: 1.5;
+            transition: all 0.3s ease;
+            white-space: pre-wrap;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .results-box.active {
+            background: #ffffff;
+            border-color: #0039AB;
+        }
+
+        .results-box p {
+            margin: 0;
+        }
+
+        .placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        .core-variables-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .core-variables-grid .form-group {
+            margin-bottom: 0;
+        }
+
+        .logo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 20px;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+
+        .logo-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2px;
+        }
+
+        .logo-container img {
+            max-height: 50px;
+            max-width: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .logo-placeholder {
+            width: 180px;
+            height: 80px;
+            border: 2px dashed #0039AB;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0039AB;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .captcha-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .captcha-overlay.show {
+            display: flex;
+        }
+
+        .captcha-modal {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 320px;
+            width: 90%;
+        }
+
+        .captcha-modal h3 {
+            color: #0039AB;
+            margin: 0 0 20px 0;
+            font-size: 18px;
+        }
+
+        .captcha-question {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .captcha-input {
+            width: 100px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .captcha-input:focus {
+            outline: none;
+            border-color: #0039AB;
+        }
+
+        .captcha-btn {
+            padding: 10px 30px;
+            background: #0039AB;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .captcha-btn:hover {
+            background: #002A80;
+        }
+
+        .captcha-btn.cancel {
+            background: #6c757d;
+        }
+
+        .captcha-btn.cancel:hover {
+            background: #5a6268;
+        }
+
+        .captcha-status {
+            display: block;
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            min-height: 20px;
+        }
+
+        .captcha-status.success {
+            color: #28a745;
+        }
+
+        .captcha-status.error {
+            color: #dc3545;
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background: #FFF3CD;
+            border-bottom: 1px solid #FFECB5;
+            padding: 8px 40px 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .warning-banner-icon {
+            color: #856404;
+            font-size: 16px;
+        }
+
+        .warning-banner-text {
+            color: #856404;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .warning-banner-close {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #856404;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px 8px;
+            line-height: 1;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .warning-banner-close:hover {
+            opacity: 1;
+        }
+
+        .warning-banner.hidden {
+            display: none;
+        }
+
+        /* Clinical Recommendations Styling */
+        .clinical-recommendation {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .clinical-recommendation.safe {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border-left: 4px solid #7DD899;
+        }
+
+        .clinical-recommendation.observation {
+            background: #FFF8E1;
+            color: #F57F17;
+            border-left: 4px solid #FFE082;
+        }
+
+        .clinical-recommendation.intervention {
+            background: #FFEBEE;
+            color: #C62828;
+            border-left: 4px solid #EF9A9A;
+        }
+
+        .clinical-details {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.5;
+            margin-top: 4px;
+        }
+
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e0e0e0;
+            border-top: 4px solid #0039AB;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            margin-top: 15px;
+            color: #0039AB;
+            font-weight: 600;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading model...</div>
+    </div>
+
+    <div class="container">
+        <!-- Warning Banner -->
+        <div class="warning-banner" id="warningBanner">
+            <span class="warning-banner-icon">⚠️⚠️</span>
+            <span class="warning-banner-text">Pre-release version. Research use only. Clinical decisions MUST NOT be based on this tool.</span>
+            <button class="warning-banner-close" onclick="dismissWarning()" aria-label="Dismiss">&times;</button>
+        </div>
+
+        <div class="title-container">
+            <div class="title-main">SMART-ACS</div>
+            <div class="title-sub">System for Machine-Assisted Risk and Treatment in Acute Coronary Syndrome</div>
+        </div>
+        
+        <div class="three-column-layout">
+            <!-- Left Column: Core Variables -->
+            <div class="column">
+                <div class="variable-group">
+            <h2>Core Variables</h2>
+            
+            <div class="core-variables-grid">
+            <!-- Demographics -->
+            <div class="subsection-header">Demographics</div>
+            
+            <div class="form-group">
+                <label for="age_group">Age Group</label>
+                <select id="age_group">
+                    <option value="">-- Select --</option>
+                    <option value="0">18-25</option>
+                    <option value="1">26-30</option>
+                    <option value="3">31-40</option>
+                    <option value="4" selected>41-50</option>
+                    <option value="5">51-60</option>
+                    <option value="6">61-70</option>
+                    <option value="7">71-80</option>
+                    <option value="8">81-89</option>
+                    <option value="9">90+</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="sex">Sex</label>
+                <select id="sex">
+                    <option value="">-- Select --</option>
+                    <option value="1" selected>Male</option>
+                    <option value="0">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ethnicity">Ethnicity</label>
+                <select id="ethnicity">
+                    <option value="">-- Select --</option>
+                    <option value="0" selected>Bangladeshi</option>
+                    <option value="1">British</option>
+                    <option value="2">Any other White</option>
+                    <option value="3">Pakistani</option>
+                    <option value="4">African</option>
+                    <option value="5">Indian</option>
+                    <option value="6">Any other Asian</option>
+                    <option value="7">Any other ethnic</option>
+                    <option value="8">Caribbean</option>
+                    <option value="9">Any other Black</option>
+                    <option value="10">Not stated</option>
+                    <option value="11">Any other mixed</option>
+                    <option value="12">Irish</option>
+                    <option value="13">Chinese</option>
+                    <option value="14">White and Black Caribbean</option>
+                    <option value="15">White and Black African</option>
+                    <option value="16">White and Asian</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="living_location">Location</label>
+                <select id="living_location">
+                    <option value="">-- Select --</option>
+                    <option value="1" selected>East London UK</option>
+                    <option value="0">Sweden</option>
+                </select>
+            </div>
+
+            <!-- Medical History -->
+            <div class="subsection-header">Medical History</div>
+
+            <div class="form-group-toggle">
+                <label>Smoking</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="smoking" value="1" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" id="smoking_label">Yes</span>
+                </div>
+            </div>
+
+            <div class="form-group-toggle">
+                <label>Diabetes</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="history_of_diabetes" value="1" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" id="history_of_diabetes_label">Yes</span>
+                </div>
+            </div>
+
+            <div class="form-group-toggle">
+                <label>Ischemic Heart Disease</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="history_of_ischaemic_heart_disease" value="1">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" id="history_of_ischaemic_heart_disease_label">No</span>
+                </div>
+            </div>
+
+            <div class="form-group-toggle">
+                <label>Cardiovascular Disease</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="history_of_cerebrovascular_disease" value="1">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" id="history_of_cerebrovascular_disease_label">No</span>
+                </div>
+            </div>
+
+            <div class="form-group-toggle">
+                <label>Peripheral Vascular Disease</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="history_of_peripheral_vascular_disease" value="1">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" id="history_of_peripheral_vascular_disease_label">No</span>
+                </div>
+            </div>
+
+            <div class="form-group-toggle">
+                <label>Hyperlipidaemia</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="hyperlipidaemia" value="1" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" id="hyperlipidaemia_label">Yes</span>
+                </div>
+            </div>
+
+            <!-- Vitals -->
+            <div class="subsection-header">Vitals</div>
+
+            <div class="form-group">
+                <label for="systolic_blood_pressure">Systolic Blood Pressure</label>
+                <div class="slider-container">
+                    <input type="range" id="systolic_blood_pressure" min="50" max="250" step="1" value="155" oninput="updateSliderValue(this)">
+                    <div class="input-with-unit">
+                        <input type="number" class="slider-value" id="systolic_blood_pressure_value" value="155" min="50" max="250" step="1" oninput="updateSliderFromInput(this, 'systolic_blood_pressure')">
+                        <span class="input-unit">mmHg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="heart_rate">Heart Rate</label>
+                <div class="slider-container">
+                    <input type="range" id="heart_rate" min="30" max="250" step="1" value="95" oninput="updateSliderValue(this)">
+                    <div class="input-with-unit">
+                        <input type="number" class="slider-value" id="heart_rate_value" value="95" min="30" max="250" step="1" oninput="updateSliderFromInput(this, 'heart_rate')">
+                        <span class="input-unit">bpm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group-inline">
+                <label for="killip_classification">Killip Class</label>
+                <select id="killip_classification">
+                    <option value="">-- Select --</option>
+                    <option value="0" selected>I - No HF</option>
+                    <option value="1">II - Mild HF</option>
+                    <option value="2">III - Pulm. edema</option>
+                    <option value="3">IV - Shock</option>
+                </select>
+            </div>
+            </div>
+            
+            <button type="button" class="run-button" onclick="runCore()">Run Core Model</button>
+                </div>
+            </div>
+
+            <!-- Middle Column: Full Variables -->
+            <div class="column">
+                <div class="variable-group">
+            <h2>Add-on Variables</h2>
+            
+            <div class="form-group">
+                <label for="first_troponin_level">1st Troponin</label>
+                <div class="slider-container">
+                    <input type="range" id="first_troponin_level" min="0" max="50" step="0.1" value="24.00" oninput="updateSliderValue(this)">
+                    <div class="input-with-unit">
+                        <input type="number" class="slider-value" id="first_troponin_level_value" value="24.00" min="0" max="50" step="0.1" oninput="updateSliderFromInput(this, 'first_troponin_level')">
+                        <span class="input-unit">ng/mL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="haemoglobin_level">Haemoglobin</label>
+                <div class="slider-container">
+                    <input type="range" id="haemoglobin_level" min="3" max="25" step="0.1" value="13.5" oninput="updateSliderValue(this)">
+                    <div class="input-with-unit">
+                        <input type="number" class="slider-value" id="haemoglobin_level_value" value="13.5" min="3" max="25" step="0.1" oninput="updateSliderFromInput(this, 'haemoglobin_level')">
+                        <span class="input-unit">g/dL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="estimated_glomerular_filtration_rate">eGFR</label>
+                <div class="slider-container">
+                    <input type="range" id="estimated_glomerular_filtration_rate" min="0" max="200" step="1" value="91" oninput="updateSliderValue(this)">
+                    <div class="input-with-unit">
+                        <input type="number" class="slider-value" id="estimated_glomerular_filtration_rate_value" value="91" min="0" max="200" step="1" oninput="updateSliderFromInput(this, 'estimated_glomerular_filtration_rate')">
+                        <span class="input-unit">mL/min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="lactate_level">Lactate</label>
+                <div class="slider-container">
+                    <input type="range" id="lactate_level" min="0" max="30" step="0.1" value="1.0" oninput="updateSliderValue(this)">
+                    <div class="input-with-unit">
+                        <input type="number" class="slider-value" id="lactate_level_value" value="1.0" min="0" max="30" step="0.1" oninput="updateSliderFromInput(this, 'lactate_level')">
+                        <span class="input-unit">mmol/L</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group-toggle">
+                <label>Signs of Ischemia on ECG</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="signs_of_ischemia_from_ecg" value="1">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" id="signs_of_ischemia_from_ecg_label">No</span>
+                </div>
+            </div>
+
+            <button type="button" class="run-button" onclick="runFull()">Run Full Model</button>
+
+            <!-- ECG Waveform Upload Section (Under Development) -->
+            <div class="ecg-section">
+                <div class="subsection-header" style="margin-top: 16px;">ECG Waveform Data<span style="font-size: 9px; font-weight: 400; color: #999;">(🚧 Coming Soon in v2 🚧)</span></div>
+                
+                <div class="form-group">
+                    <label>Upload ECG Data</label>
+                    <div class="ecg-upload-box" id="ecgUploadBox">
+                        <input type="file" id="ecg_file" accept=".xml,.csv,.dat,.hea,.edf" style="display: none;">
+                        <div class="ecg-upload-content" onclick="document.getElementById('ecg_file').click()">
+                            <span style="font-size: 24px; color: #ccc;">📄</span>
+                            <span style="font-size: 12px; color: #999;">Click to upload ECG file</span>
+                            <span style="font-size: 10px; color: #bbb;">(.dicom, .dat)</span>
+                        </div>
+                    </div>
+                    <div id="ecg_filename" style="font-size: 11px; color: #666; margin-top: 4px; display: none;"></div>
+                </div>
+
+                <button type="button" class="run-button ecg-button-disabled" disabled>Run AI-ECG Model</button>
+            </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="column">
+                <div class="results-section">
+                    <!-- Clinical Decision Suggestions Section - At top for clinician focus -->
+                    <div class="results-subsection clinical-results">
+                        <h3>Clinical Decision Suggestion</h3>
+                        <div class="results-box" id="clinicalBox">
+                            <p class="placeholder">Run a model to see clinical suggestions...</p>
+                        </div>
+                    </div>
+
+                    <!-- Core Model Results Section -->
+                    <div class="results-subsection model-results">
+                        <h3>Core Model Results</h3>
+                        <div class="results-box" id="coreResultsBox">
+                            <p class="placeholder" id="corePlaceholder">Run Core Model to see results...</p>
+                            <div id="coreResultsBars" style="display: none;">
+                                <div style="font-size: 11px; font-weight: 600; color: #0039AB; margin-bottom: 4px;">Revascularisation</div>
+                                <div class="probability-bars">
+                                    <div class="prob-row">
+                                        <span class="prob-label">Yes</span>
+                                        <div class="prob-bar-container"><div class="prob-bar yes" id="coreRevascYes" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="coreRevascYesVal">0%</span>
+                                    </div>
+                                    <div class="prob-row">
+                                        <span class="prob-label">No</span>
+                                        <div class="prob-bar-container"><div class="prob-bar no" id="coreRevascNo" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="coreRevascNoVal">0%</span>
+                                    </div>
+                                </div>
+                                <div style="font-size: 11px; font-weight: 600; color: #0039AB; margin: 8px 0 4px 0;">Treatment</div>
+                                <div class="probability-bars">
+                                    <div class="prob-row">
+                                        <span class="prob-label">Discharge</span>
+                                        <div class="prob-bar-container"><div class="prob-bar discharge" id="coreTreatDischarge" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="coreTreatDischargeVal">0%</span>
+                                    </div>
+                                    <div class="prob-row">
+                                        <span class="prob-label">Medical</span>
+                                        <div class="prob-bar-container"><div class="prob-bar medical" id="coreTreatMedical" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="coreTreatMedicalVal">0%</span>
+                                    </div>
+                                    <div class="prob-row">
+                                        <span class="prob-label">Invasive</span>
+                                        <div class="prob-bar-container"><div class="prob-bar invasive" id="coreTreatInvasive" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="coreTreatInvasiveVal">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Model Results Section -->
+                    <div class="results-subsection model-results">
+                        <h3>Full Model Results</h3>
+                        <div class="results-box" id="fullResultsBox">
+                            <p class="placeholder" id="fullPlaceholder">Run Full Model to see results...</p>
+                            <div id="fullResultsBars" style="display: none;">
+                                <div style="font-size: 11px; font-weight: 600; color: #0039AB; margin-bottom: 4px;">Revascularisation</div>
+                                <div class="probability-bars">
+                                    <div class="prob-row">
+                                        <span class="prob-label">Yes</span>
+                                        <div class="prob-bar-container"><div class="prob-bar yes" id="fullRevascYes" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="fullRevascYesVal">0%</span>
+                                    </div>
+                                    <div class="prob-row">
+                                        <span class="prob-label">No</span>
+                                        <div class="prob-bar-container"><div class="prob-bar no" id="fullRevascNo" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="fullRevascNoVal">0%</span>
+                                    </div>
+                                </div>
+                                <div style="font-size: 11px; font-weight: 600; color: #0039AB; margin: 8px 0 4px 0;">Treatment</div>
+                                <div class="probability-bars">
+                                    <div class="prob-row">
+                                        <span class="prob-label">Discharge</span>
+                                        <div class="prob-bar-container"><div class="prob-bar discharge" id="fullTreatDischarge" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="fullTreatDischargeVal">0%</span>
+                                    </div>
+                                    <div class="prob-row">
+                                        <span class="prob-label">Medical</span>
+                                        <div class="prob-bar-container"><div class="prob-bar medical" id="fullTreatMedical" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="fullTreatMedicalVal">0%</span>
+                                    </div>
+                                    <div class="prob-row">
+                                        <span class="prob-label">Invasive</span>
+                                        <div class="prob-bar-container"><div class="prob-bar invasive" id="fullTreatInvasive" style="width: 0%"></div></div>
+                                        <span class="prob-value" id="fullTreatInvasiveVal">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logo Footer -->
+        <div class="logo-header" style="margin-top: 8px; border-top: 1px solid #e0e0e0; border-bottom: none; padding-top: 8px;">
+            <div class="logo-container">
+                <img src="https://i0.wp.com/www.john-lab.org/wp-content/uploads/2023/12/QM_sub-brand_DERI_Blue_wp-1-1024x263.webp?resize=1024%2C263&ssl=1" alt="QMUL Logo">
+            </div>
+            <div class="logo-container">
+                <img src="https://www.russellgroup.ac.uk/sites/default/files/2025-02/QM_logo_Blue_RGB_0.png" alt="QMUL Logo">
+            </div>
+            <div class="logo-container">
+                <img src="https://artsanactesting.co.uk/cvd-hub-wordpress/wp-content/uploads/2020/11/logo.png" alt="QMUL Logo">
+            </div>
+        </div>
+    </div>
+
+    <!-- Human Verification Modal -->
+    <div class="captcha-overlay" id="captchaOverlay">
+        <div class="captcha-modal">
+            <h3>Human Verification</h3>
+            <div class="captcha-question" id="captchaQuestion"></div>
+            <input type="number" class="captcha-input" id="captchaInput" placeholder="?" onkeypress="if(event.key==='Enter')verifyCaptcha()">
+            <div>
+                <button type="button" class="captcha-btn" onclick="verifyCaptcha()">Verify</button>
+                <button type="button" class="captcha-btn cancel" onclick="closeCaptcha()">Cancel</button>
+            </div>
+            <span class="captcha-status" id="captchaStatus"></span>
+        </div>
+    </div>
+
+    <!-- Load XGBoost inference scripts -->
+    <script src="js/xgboost-inference.js"></script>
+
+    <script>
+        // Model Manager instance
+        let modelManager = null;
+
+        // Initialize model manager on page load
+        async function initModels() {
+            modelManager = new ModelManager('./models');
+        }
+
+        // Show/hide loading overlay
+        function showLoading(text = 'Loading model...') {
+            document.getElementById('loadingOverlay').classList.add('show');
+            document.querySelector('.loading-text').textContent = text;
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+
+        // Dismiss warning banner
+        function dismissWarning() {
+            document.getElementById('warningBanner').classList.add('hidden');
+        }
+
+        // ECG file upload handler (UI only - under development)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize models
+            initModels();
+
+            const ecgFileInput = document.getElementById('ecg_file');
+            if (ecgFileInput) {
+                ecgFileInput.addEventListener('change', function() {
+                    const filenameDiv = document.getElementById('ecg_filename');
+                    const uploadContent = document.querySelector('.ecg-upload-content');
+                    if (this.files && this.files[0]) {
+                        filenameDiv.textContent = '📎 ' + this.files[0].name;
+                        filenameDiv.style.display = 'block';
+                        uploadContent.innerHTML = '<span style="font-size: 24px; color: #28a745;">✓</span><span style="font-size: 12px; color: #28a745;">File selected</span><span style="font-size: 10px; color: #999;">Click to change</span>';
+                    } else {
+                        filenameDiv.style.display = 'none';
+                        uploadContent.innerHTML = '<span style="font-size: 24px; color: #ccc;">📄</span><span style="font-size: 12px; color: #999;">Click to upload ECG file</span><span style="font-size: 10px; color: #bbb;">(.xml, .csv, .dat, .edf)</span>';
+                    }
+                });
+            }
+        });
+
+        // Format clinical recommendation with color coding based on treatment probabilities
+        function formatClinicalRecommendation(text, treatmentProbs) {
+            if (!text) return '<p class="placeholder">Run a model to see clinical suggestions...</p>';
+            
+            // Determine recommendation based on treatment probabilities if available
+            let recommendationClass = 'observation';
+            let primaryRecommendation = '';
+            
+            if (treatmentProbs) {
+                const discharge = treatmentProbs['No Intervention'] || 0;
+                const medical = treatmentProbs['Medical Management'] || 0;
+                const invasive = treatmentProbs['Invasive Management'] || 0;
+                
+                // Find highest probability treatment
+                if (discharge >= medical && discharge >= invasive) {
+                    recommendationClass = 'safe';
+                    primaryRecommendation = 'Discharge Recommended';
+                } else if (medical >= discharge && medical >= invasive) {
+                    recommendationClass = 'observation';
+                    primaryRecommendation = 'Medical Management Recommended';
+                } else {
+                    recommendationClass = 'intervention';
+                    primaryRecommendation = 'Invasive Management Recommended';
+                }
+            } else {
+                // Fallback to text-based detection
+                const lowerText = text.toLowerCase();
+                if (lowerText.includes('discharge') || lowerText.includes('no intervention')) {
+                    recommendationClass = 'safe';
+                    primaryRecommendation = 'Discharge Recommended';
+                } else if (lowerText.includes('invasive') || lowerText.includes('urgent')) {
+                    recommendationClass = 'intervention';
+                    primaryRecommendation = 'Invasive Management Recommended';
+                } else {
+                    recommendationClass = 'observation';
+                    primaryRecommendation = 'Medical Management Recommended';
+                }
+            }
+            
+            return `<div class="clinical-recommendation ${recommendationClass}">${primaryRecommendation}</div><div class="clinical-details">${text}</div>`;
+        }
+
+        // Update progress bars with probabilities
+        function updateProgressBars(prefix, revascData, treatData) {
+            // Revascularisation bars
+            const revascYes = (revascData.Yes || 0) * 100;
+            const revascNo = (revascData.No || 0) * 100;
+            
+            document.getElementById(prefix + 'RevascYes').style.width = revascYes + '%';
+            document.getElementById(prefix + 'RevascYesVal').textContent = revascYes.toFixed(0) + '%';
+            document.getElementById(prefix + 'RevascNo').style.width = revascNo + '%';
+            document.getElementById(prefix + 'RevascNoVal').textContent = revascNo.toFixed(0) + '%';
+            
+            // Highlight highest revascularisation probability
+            const revascYesRow = document.getElementById(prefix + 'RevascYes').closest('.prob-row');
+            const revascNoRow = document.getElementById(prefix + 'RevascNo').closest('.prob-row');
+            if (revascYes >= revascNo) {
+                revascYesRow.classList.add('prob-row-highlight');
+                revascNoRow.classList.remove('prob-row-highlight');
+            } else {
+                revascNoRow.classList.add('prob-row-highlight');
+                revascYesRow.classList.remove('prob-row-highlight');
+            }
+            
+            // Treatment bars
+            const discharge = (treatData['No Intervention'] || 0) * 100;
+            const medical = (treatData['Medical Management'] || 0) * 100;
+            const invasive = (treatData['Invasive Management'] || 0) * 100;
+            
+            document.getElementById(prefix + 'TreatDischarge').style.width = discharge + '%';
+            document.getElementById(prefix + 'TreatDischargeVal').textContent = discharge.toFixed(0) + '%';
+            document.getElementById(prefix + 'TreatMedical').style.width = medical + '%';
+            document.getElementById(prefix + 'TreatMedicalVal').textContent = medical.toFixed(0) + '%';
+            document.getElementById(prefix + 'TreatInvasive').style.width = invasive + '%';
+            document.getElementById(prefix + 'TreatInvasiveVal').textContent = invasive.toFixed(0) + '%';
+            
+            // Highlight highest treatment probability
+            const treatRows = {
+                discharge: document.getElementById(prefix + 'TreatDischarge').closest('.prob-row'),
+                medical: document.getElementById(prefix + 'TreatMedical').closest('.prob-row'),
+                invasive: document.getElementById(prefix + 'TreatInvasive').closest('.prob-row')
+            };
+            
+            // Remove all highlights first
+            Object.values(treatRows).forEach(row => row.classList.remove('prob-row-highlight'));
+            
+            // Add highlight to highest
+            if (discharge >= medical && discharge >= invasive) {
+                treatRows.discharge.classList.add('prob-row-highlight');
+            } else if (medical >= discharge && medical >= invasive) {
+                treatRows.medical.classList.add('prob-row-highlight');
+            } else {
+                treatRows.invasive.classList.add('prob-row-highlight');
+            }
+        }
+
+        // Captcha variables and functions
+        let captchaAnswer = null;
+        let captchaVerified = false;
+        let pendingAction = null;
+
+        function generateCaptcha() {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            const operators = ['-', '×'];
+            const op = operators[Math.floor(Math.random() * operators.length)];
+            
+            let answer;
+            switch(op) {
+                case '-': answer = num1 - num2; break;
+                case '×': answer = num1 * num2; break;
+            }
+            
+            captchaAnswer = answer;
+            document.getElementById('captchaQuestion').textContent = `${num1} ${op} ${num2} = ?`;
+            document.getElementById('captchaInput').value = '';
+            document.getElementById('captchaStatus').textContent = '';
+            document.getElementById('captchaStatus').className = 'captcha-status';
+        }
+
+        function showCaptcha(action) {
+            pendingAction = action;
+            generateCaptcha();
+            document.getElementById('captchaOverlay').classList.add('show');
+            document.getElementById('captchaInput').focus();
+        }
+
+        function closeCaptcha() {
+            document.getElementById('captchaOverlay').classList.remove('show');
+            pendingAction = null;
+        }
+
+        function verifyCaptcha() {
+            const userAnswer = parseInt(document.getElementById('captchaInput').value);
+            const status = document.getElementById('captchaStatus');
+            
+            if (isNaN(userAnswer)) {
+                status.textContent = 'Please enter a number';
+                status.className = 'captcha-status error';
+                return;
+            }
+            
+            if (userAnswer === captchaAnswer) {
+                captchaVerified = true;
+                status.textContent = 'Human verified!';
+                status.className = 'captcha-status success';
+                
+                setTimeout(function() {
+                    closeCaptcha();
+                    if (pendingAction === 'core') {
+                        executeCore();
+                    } else if (pendingAction === 'full') {
+                        executeFull();
+                    }
+                }, 500);
+            } else {
+                status.textContent = 'Human not verified!';
+                status.className = 'captcha-status error';
+                generateCaptcha();
+            }
+        }
+
+        function checkCaptcha(action) {
+            if (!captchaVerified) {
+                showCaptcha(action);
+                return false;
+            }
+            return true;
+        }
+
+        // Feature lists
+        const CORE_FEATURES = [
+            "age_group", "sex", "ethnicity", "living_location", "smoking", 
+            "history_of_peripheral_vascular_disease", "history_of_ischaemic_heart_disease", 
+            "history_of_cerebrovascular_disease", "history_of_diabetes", 
+            "hyperlipidaemia", "systolic_blood_pressure", "heart_rate", "killip_classification"
+        ];
+        
+        const FULL_FEATURES = [
+            "first_troponin_level", "haemoglobin_level", 
+            "estimated_glomerular_filtration_rate", "lactate_level", "signs_of_ischemia_from_ecg"
+        ];
+
+        // Toggle fields that use checkbox inputs
+        const TOGGLE_FIELDS = [
+            'smoking', 'history_of_diabetes', 'history_of_ischaemic_heart_disease',
+            'history_of_cerebrovascular_disease', 'history_of_peripheral_vascular_disease',
+            'hyperlipidaemia', 'signs_of_ischemia_from_ecg'
+        ];
+
+        // Update toggle label when checkbox changes
+        function updateToggleLabel(checkbox) {
+            const labelEl = document.getElementById(checkbox.id + '_label');
+            if (labelEl) {
+                labelEl.textContent = checkbox.checked ? 'Yes' : 'No';
+            }
+        }
+
+        // Initialize toggle listeners
+        function initToggleListeners() {
+            TOGGLE_FIELDS.forEach(fieldId => {
+                const checkbox = document.getElementById(fieldId);
+                if (checkbox) {
+                    checkbox.addEventListener('change', function() {
+                        updateToggleLabel(this);
+                    });
+                }
+            });
+        }
+
+        // Collect form data
+        function collectData(features) {
+            const data = {};
+            let complete = true;
+            features.forEach(feature => {
+                const element = document.getElementById(feature);
+                if (element) {
+                    // Handle checkbox/toggle inputs
+                    if (element.type === 'checkbox') {
+                        data[feature] = element.checked ? '1' : '0';
+                    } else {
+                        data[feature] = element.value;
+                        if (element.value === '' || element.value === null) {
+                            complete = false;
+                        }
+                    }
+                }
+            });
+            return { data, complete };
+        }
+
+        // Prepare features for model input (matching app.py preprocessing)
+        function prepareFeatures(data, modelType) {
+            const features = [];
+            
+            // Core features
+            for (const feature of CORE_FEATURES) {
+                const value = data[feature] || '';
+                
+                if (feature === 'systolic_blood_pressure') {
+                    features.push(value ? parseFloat(value) / 100 : 0);
+                } else if (feature === 'heart_rate') {
+                    features.push(value ? parseFloat(value) / 100 : 0);
+                } else {
+                    features.push(value ? parseFloat(value) : 0);
+                }
+            }
+            
+            // Full features (additional)
+            if (modelType === 'full') {
+                for (const feature of FULL_FEATURES) {
+                    const value = data[feature] || '';
+                    
+                    if (feature === 'first_troponin_level') {
+                        features.push(value ? parseFloat(value) : 0);
+                    } else if (feature === 'haemoglobin_level') {
+                        features.push(value ? parseFloat(value) / 100 : 0);
+                    } else if (feature === 'estimated_glomerular_filtration_rate') {
+                        features.push(value ? parseFloat(value) / 100 : 0);
+                    } else if (feature === 'lactate_level') {
+                        features.push(value ? parseFloat(value) : 0);
+                    } else {
+                        features.push(value ? parseFloat(value) : 0);
+                    }
+                }
+            }
+            
+            return features;
+        }
+
+        // Update slider value display and track fill (slider -> input)
+        function updateSliderValue(slider) {
+            const valueInput = document.getElementById(slider.id + '_value');
+            if (valueInput) {
+                const step = parseFloat(slider.step) || 1;
+                const decimals = step < 1 ? Math.max(1, -Math.floor(Math.log10(step))) : 0;
+                valueInput.value = parseFloat(slider.value).toFixed(decimals);
+            }
+            // Update the track fill gradient
+            const percent = ((slider.value - slider.min) / (slider.max - slider.min)) * 100;
+            slider.style.setProperty('--value-percent', percent + '%');
+        }
+
+        // Update slider from input value (input -> slider)
+        function updateSliderFromInput(input, sliderId) {
+            const slider = document.getElementById(sliderId);
+            if (slider) {
+                let value = parseFloat(input.value);
+                const min = parseFloat(slider.min);
+                const max = parseFloat(slider.max);
+                
+                // Clamp value within range
+                if (!isNaN(value)) {
+                    value = Math.max(min, Math.min(max, value));
+                    slider.value = value;
+                    
+                    // Update the track fill gradient
+                    const percent = ((value - min) / (max - min)) * 100;
+                    slider.style.setProperty('--value-percent', percent + '%');
+                }
+            }
+        }
+
+        // Initialize all sliders and toggles on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const sliderIds = [
+                'first_troponin_level',
+                'systolic_blood_pressure',
+                'heart_rate',
+                'haemoglobin_level',
+                'estimated_glomerular_filtration_rate',
+                'lactate_level'
+            ];
+            sliderIds.forEach(function(id) {
+                const slider = document.getElementById(id);
+                if (slider) {
+                    updateSliderValue(slider);
+                }
+            });
+            
+            // Initialize toggle switch listeners
+            initToggleListeners();
+        });
+
+        // Run Core Model
+        function runCore() {
+            if (!checkCaptcha('core')) return;
+            executeCore();
+        }
+
+        // Execute Core Model inference (client-side)
+        async function executeCore() {
+            const { data, complete } = collectData(CORE_FEATURES);
+            
+            if (!complete) {
+                alert('Please fill in all Core Variables before running the Core Model.');
+                return;
+            }
+
+            const corePlaceholder = document.getElementById('corePlaceholder');
+            const coreResultsBars = document.getElementById('coreResultsBars');
+            const clinicalBox = document.getElementById('clinicalBox');
+            
+            corePlaceholder.textContent = 'Loading model...';
+            clinicalBox.innerHTML = '<p class="placeholder">Processing...</p>';
+
+            try {
+                showLoading('Loading Core Model...');
+                
+                // Prepare features
+                const features = prepareFeatures(data, 'core');
+                
+                // Load models and run inference
+                const [revasModel, treatmentModel] = await Promise.all([
+                    modelManager.getModel('core', 'revas'),
+                    modelManager.getModel('core', 'treatment')
+                ]);
+                
+                hideLoading();
+                
+                const revasResult = revasModel.predict(features);
+                const treatmentResult = treatmentModel.predict(features);
+                
+                // Format results
+                const revascularization = {
+                    'No': revasResult.probabilities[0],
+                    'Yes': revasResult.probabilities[1]
+                };
+                
+                const treatment = {
+                    'No Intervention': treatmentResult.probabilities[0],
+                    'Medical Management': treatmentResult.probabilities[1],
+                    'Invasive Management': treatmentResult.probabilities[2]
+                };
+                
+                // Generate clinical text
+                const revasPred = revasResult.prediction;
+                const treatPred = treatmentResult.prediction;
+                
+                let clinicalText = "Based on the AI analysis:\n\n";
+                
+                if (revasPred === 1) {
+                    clinicalText += `• Patient may benefit from revascularisation (${(revascularization['Yes'] * 100).toFixed(1)}% probability)\n\n`;
+                } else {
+                    clinicalText += `• Revascularisation may not be indicated (${(revascularization['No'] * 100).toFixed(1)}% probability)\n\n`;
+                }
+                
+                if (treatPred === 0) {
+                    clinicalText += `• No intervention recommended (${(treatment['No Intervention'] * 100).toFixed(1)}% probability)\n\n`;
+                } else if (treatPred === 1) {
+                    clinicalText += `• Medical management recommended (${(treatment['Medical Management'] * 100).toFixed(1)}% probability)\n\n`;
+                } else {
+                    clinicalText += `• Invasive management recommended (${(treatment['Invasive Management'] * 100).toFixed(1)}% probability)\n\n`;
+                }
+                
+                clinicalText += "⚠️ Research use only. Clinical decisions must not be based on this tool.";
+                
+                // Update UI
+                corePlaceholder.style.display = 'none';
+                coreResultsBars.style.display = 'block';
+                updateProgressBars('core', revascularization, treatment);
+                document.getElementById('coreResultsBox').classList.add('active');
+                clinicalBox.classList.add('active');
+                clinicalBox.innerHTML = formatClinicalRecommendation(clinicalText, treatment);
+                
+            } catch (error) {
+                hideLoading();
+                console.error('Error:', error);
+                corePlaceholder.textContent = 'Error: ' + error.message;
+                corePlaceholder.style.color = 'red';
+                clinicalBox.innerHTML = '<p style="color: red;">Error processing request: ' + error.message + '</p>';
+            }
+        }
+
+        // Run Full Model
+        function runFull() {
+            if (!checkCaptcha('full')) return;
+            executeFull();
+        }
+
+        // Execute Full Model inference (client-side)
+        async function executeFull() {
+            const coreData = collectData(CORE_FEATURES);
+            const fullData = collectData(FULL_FEATURES);
+            
+            if (!coreData.complete) {
+                alert('Please fill in all Core Variables before running the Full Model.');
+                return;
+            }
+            
+            if (!fullData.complete) {
+                alert('Please fill in all Add-on Variables before running the Full Model.');
+                return;
+            }
+
+            const allData = { ...coreData.data, ...fullData.data };
+            
+            const fullPlaceholder = document.getElementById('fullPlaceholder');
+            const fullResultsBars = document.getElementById('fullResultsBars');
+            const clinicalBox = document.getElementById('clinicalBox');
+            
+            fullPlaceholder.textContent = 'Loading model...';
+            clinicalBox.innerHTML = '<p class="placeholder">Processing...</p>';
+
+            try {
+                showLoading('Loading Full Model...');
+                
+                // Prepare features
+                const features = prepareFeatures(allData, 'full');
+                
+                // Load models and run inference
+                const [revasModel, treatmentModel] = await Promise.all([
+                    modelManager.getModel('full', 'revas'),
+                    modelManager.getModel('full', 'treatment')
+                ]);
+                
+                hideLoading();
+                
+                const revasResult = revasModel.predict(features);
+                const treatmentResult = treatmentModel.predict(features);
+                
+                // Format results
+                const revascularization = {
+                    'No': revasResult.probabilities[0],
+                    'Yes': revasResult.probabilities[1]
+                };
+                
+                const treatment = {
+                    'No Intervention': treatmentResult.probabilities[0],
+                    'Medical Management': treatmentResult.probabilities[1],
+                    'Invasive Management': treatmentResult.probabilities[2]
+                };
+                
+                // Generate clinical text
+                const revasPred = revasResult.prediction;
+                const treatPred = treatmentResult.prediction;
+                
+                let clinicalText = "Based on the AI analysis:\n\n";
+                
+                if (revasPred === 1) {
+                    clinicalText += `• Patient may benefit from revascularisation (${(revascularization['Yes'] * 100).toFixed(1)}% probability)\n\n`;
+                } else {
+                    clinicalText += `• Revascularisation may not be indicated (${(revascularization['No'] * 100).toFixed(1)}% probability)\n\n`;
+                }
+                
+                if (treatPred === 0) {
+                    clinicalText += `• No intervention recommended (${(treatment['No Intervention'] * 100).toFixed(1)}% probability)\n\n`;
+                } else if (treatPred === 1) {
+                    clinicalText += `• Medical management recommended (${(treatment['Medical Management'] * 100).toFixed(1)}% probability)\n\n`;
+                } else {
+                    clinicalText += `• Invasive management recommended (${(treatment['Invasive Management'] * 100).toFixed(1)}% probability)\n\n`;
+                }
+                
+                clinicalText += "⚠️ Research use only. Clinical decisions must not be based on this tool.";
+                
+                // Update UI
+                fullPlaceholder.style.display = 'none';
+                fullResultsBars.style.display = 'block';
+                updateProgressBars('full', revascularization, treatment);
+                document.getElementById('fullResultsBox').classList.add('active');
+                clinicalBox.classList.add('active');
+                clinicalBox.innerHTML = formatClinicalRecommendation(clinicalText, treatment);
+                
+            } catch (error) {
+                hideLoading();
+                console.error('Error:', error);
+                fullPlaceholder.textContent = 'Error: ' + error.message;
+                fullPlaceholder.style.color = 'red';
+                clinicalBox.innerHTML = '<p style="color: red;">Error processing request: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>
