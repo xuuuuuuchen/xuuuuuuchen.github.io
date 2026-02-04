@@ -837,7 +837,8 @@
 
         <div class="title-container">
             <div class="title-main">SMART-ACS</div>
-            <div class="title-sub">System for Machine-Assisted Risk and Treatment in Acute Coronary Syndrome</div>
+            <!-- <div class="title-sub">System for Machine-Assisted Risk and Treatment in Acute Coronary Syndrome</div> -->
+            <div class="title-sub">System for Machine-Assisted Recommendation for Treatment in Acute Coronary Syndrome</div>
         </div>
         
         <div class="three-column-layout">
@@ -994,9 +995,9 @@
             <div class="form-group">
                 <label for="heart_rate">Heart Rate</label>
                 <div class="slider-container">
-                    <input type="range" id="heart_rate" min="30" max="250" step="1" value="95" oninput="updateSliderValue(this)">
+                    <input type="range" id="heart_rate" min="30" max="200" step="1" value="95" oninput="updateSliderValue(this)">
                     <div class="input-with-unit">
-                        <input type="number" class="slider-value" id="heart_rate_value" value="95" min="30" max="250" step="1" oninput="updateSliderFromInput(this, 'heart_rate')">
+                        <input type="number" class="slider-value" id="heart_rate_value" value="95" min="30" max="200" step="1" oninput="updateSliderFromInput(this, 'heart_rate')">
                         <span class="input-unit">bpm</span>
                     </div>
                 </div>
@@ -1026,9 +1027,9 @@
             <div class="form-group">
                 <label for="first_troponin_level">1st Troponin</label>
                 <div class="slider-container">
-                    <input type="range" id="first_troponin_level" min="0" max="50" step="0.1" value="24.00" oninput="updateSliderValue(this)">
+                    <input type="range" id="first_troponin_level" min="0" max="2000" step="0.1" value="24.00" oninput="updateSliderValue(this)">
                     <div class="input-with-unit">
-                        <input type="number" class="slider-value" id="first_troponin_level_value" value="24.00" min="0" max="50" step="0.1" oninput="updateSliderFromInput(this, 'first_troponin_level')">
+                        <input type="number" class="slider-value" id="first_troponin_level_value" value="24.00" min="0" max="2000" step="0.1" oninput="updateSliderFromInput(this, 'first_troponin_level')">
                         <span class="input-unit">ng/mL</span>
                     </div>
                 </div>
@@ -1037,9 +1038,9 @@
             <div class="form-group">
                 <label for="haemoglobin_level">Haemoglobin</label>
                 <div class="slider-container">
-                    <input type="range" id="haemoglobin_level" min="3" max="25" step="0.1" value="13.5" oninput="updateSliderValue(this)">
+                    <input type="range" id="haemoglobin_level" min="3" max="20" step="0.1" value="13.5" oninput="updateSliderValue(this)">
                     <div class="input-with-unit">
-                        <input type="number" class="slider-value" id="haemoglobin_level_value" value="13.5" min="3" max="25" step="0.1" oninput="updateSliderFromInput(this, 'haemoglobin_level')">
+                        <input type="number" class="slider-value" id="haemoglobin_level_value" value="13.5" min="3" max="20" step="0.1" oninput="updateSliderFromInput(this, 'haemoglobin_level')">
                         <span class="input-unit">g/dL</span>
                     </div>
                 </div>
@@ -1048,9 +1049,9 @@
             <div class="form-group">
                 <label for="estimated_glomerular_filtration_rate">eGFR</label>
                 <div class="slider-container">
-                    <input type="range" id="estimated_glomerular_filtration_rate" min="0" max="200" step="1" value="91" oninput="updateSliderValue(this)">
+                    <input type="range" id="estimated_glomerular_filtration_rate" min="0" max="100" step="1" value="91" oninput="updateSliderValue(this)">
                     <div class="input-with-unit">
-                        <input type="number" class="slider-value" id="estimated_glomerular_filtration_rate_value" value="91" min="0" max="200" step="1" oninput="updateSliderFromInput(this, 'estimated_glomerular_filtration_rate')">
+                        <input type="number" class="slider-value" id="estimated_glomerular_filtration_rate_value" value="91" min="0" max="100" step="1" oninput="updateSliderFromInput(this, 'estimated_glomerular_filtration_rate')">
                         <span class="input-unit">mL/min</span>
                     </div>
                 </div>
@@ -1059,9 +1060,9 @@
             <div class="form-group">
                 <label for="lactate_level">Lactate</label>
                 <div class="slider-container">
-                    <input type="range" id="lactate_level" min="0" max="30" step="0.1" value="1.0" oninput="updateSliderValue(this)">
+                    <input type="range" id="lactate_level" min="0" max="15" step="0.1" value="1.0" oninput="updateSliderValue(this)">
                     <div class="input-with-unit">
-                        <input type="number" class="slider-value" id="lactate_level_value" value="1.0" min="0" max="30" step="0.1" oninput="updateSliderFromInput(this, 'lactate_level')">
+                        <input type="number" class="slider-value" id="lactate_level_value" value="1.0" min="0" max="15" step="0.1" oninput="updateSliderFromInput(this, 'lactate_level')">
                         <span class="input-unit">mmol/L</span>
                     </div>
                 </div>
@@ -1291,13 +1292,13 @@
                 // Find highest probability treatment
                 if (discharge >= medical && discharge >= invasive) {
                     recommendationClass = 'safe';
-                    primaryRecommendation = 'Discharge Recommended';
+                    primaryRecommendation = 'No treatment for ACS is recommended';
                 } else if (medical >= discharge && medical >= invasive) {
                     recommendationClass = 'observation';
-                    primaryRecommendation = 'Medical Management Recommended';
+                    primaryRecommendation = 'Medical management is recommended';
                 } else {
                     recommendationClass = 'intervention';
-                    primaryRecommendation = 'Invasive Management Recommended';
+                    primaryRecommendation = 'Invasive management is recommended';
                 }
             } else {
                 // Fallback to text-based detection
