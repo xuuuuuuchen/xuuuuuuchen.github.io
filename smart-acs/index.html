@@ -1497,8 +1497,8 @@
         }
 
         // Human verification: Cloudflare Turnstile
-        // Site key: replace the Cloudflare TEST key (always passes) with the real key for the GitHub Pages domain before launch.
-        const TURNSTILE_SITEKEY = '1x00000000000000000000AA';
+        // Site key for xuuuuuuchen.github.io (public; the secret key stays in Cloudflare).
+        const TURNSTILE_SITEKEY = '0x4AAAAAAGfyzRuyWjeyTbXY';
         // Preview / local testing (not the public site): the Turnstile script cannot load, so allow a labelled bypass.
         const IS_PUBLIC_SITE = location.hostname.endsWith('github.io');
         let captchaVerified = false;   // true once unlocked + human-checked (per page load)
