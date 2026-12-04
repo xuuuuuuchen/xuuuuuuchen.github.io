@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SMART-ACS - QMUL</title>
     <style>
+        /* ---- design tokens: change --theme to re-colour the whole page ---- */
+        :root {
+            --theme: #0039AB;          /* QMUL blue */
+            --theme-dark: #002A80;
+            --theme-tint: rgba(0, 57, 171, 0.12);
+            --bg-outer: #DDE3EB;
+            --bg-page: #EBEFF5;
+            --card: #FFFFFF;
+            --panel: #F4F6FA;          /* boxes inside cards */
+            --line: #E1E5EB;           /* borders, dividers */
+            --track: #E6E9EF;          /* empty bar / slider track */
+            --text: #1A1A1A;
+            --text-2: #555B66;
+            --text-3: #8A909A;
+            --r-card: 12px;
+            --r-ctl: 8px;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,7 +31,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: #F5F7FA;
+            background: var(--bg-outer);
             height: 100vh;
             padding: 10px;
             margin: 0;
@@ -21,8 +39,8 @@
         }
 
         .container {
-            background: white;
-            border-radius: 15px;
+            background: var(--bg-page); /* page area: light grey-blue; cards stay white */
+            border-radius: var(--r-card);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             padding: 15px;
             max-width: 1600px;
@@ -36,7 +54,7 @@
 
         .title-container {
             text-align: center;
-            background: #0039AB;
+            background: var(--theme);
             margin: 0 -15px 8px -15px;
             padding: 10px 15px;
             flex-shrink: 0;
@@ -51,7 +69,7 @@
 
         .title-sub {
             color: rgba(255, 255, 255, 0.85);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 400;
             margin-top: 2px;
         }
@@ -59,20 +77,20 @@
         .three-column-layout {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
+            gap: 12px;
             flex: 1;
             min-height: 0;
             overflow: hidden;
         }
 
         .form-group {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         label {
             display: block;
             margin-bottom: 4px;
-            color: #666;
+            color: var(--text-2);
             font-weight: 400;
             font-size: 12px;
             letter-spacing: 0;
@@ -81,10 +99,10 @@
         select {
             width: 100%;
             padding: 6px 10px;
-            border: 2px solid #e0e0e0;
-            border-radius: 6px;
+            border: 2px solid var(--line);
+            border-radius: var(--r-ctl);
             font-size: 13px;
-            color: #1a1a1a;
+            color: var(--text);
             font-weight: 600;
             background-color: #fff;
             transition: all 0.3s ease;
@@ -92,37 +110,37 @@
         }
 
         select:hover {
-            border-color: #0039AB;
+            border-color: var(--theme);
             background-color: #fff;
         }
 
         select:focus {
             outline: none;
-            border-color: #0039AB;
+            border-color: var(--theme);
             background-color: #fff;
-            box-shadow: 0 0 0 3px rgba(0, 57, 171, 0.15);
+            box-shadow: 0 0 0 3px var(--theme-tint);
         }
 
         input[type="number"] {
             width: 100%;
             padding: 6px 10px;
-            border: 2px solid #e0e0e0;
-            border-radius: 6px;
+            border: 2px solid var(--line);
+            border-radius: var(--r-ctl);
             font-size: 13px;
-            color: #1a1a1a;
+            color: var(--text);
             font-weight: 600;
             background-color: #fff;
             transition: all 0.3s ease;
         }
 
         input[type="number"]:hover {
-            border-color: #0039AB;
+            border-color: var(--theme);
         }
 
         input[type="number"]:focus {
             outline: none;
-            border-color: #0039AB;
-            box-shadow: 0 0 0 3px rgba(0, 57, 171, 0.15);
+            border-color: var(--theme);
+            box-shadow: 0 0 0 3px var(--theme-tint);
         }
 
         .slider-container {
@@ -136,10 +154,27 @@
             height: 6px;
             -webkit-appearance: none;
             appearance: none;
-            background: linear-gradient(to right, #0039AB 0%, #0039AB var(--value-percent, 50%), #e0e0e0 var(--value-percent, 50%), #e0e0e0 100%);
+            background: linear-gradient(to right, var(--theme) 0%, var(--theme) var(--value-percent, 50%), var(--line) var(--value-percent, 50%), var(--line) 100%);
             border-radius: 3px;
             outline: none;
             cursor: pointer;
+        }
+
+        .not-measured {
+            float: right;
+            font-size: 11px;
+            color: var(--text-3);
+            cursor: pointer;
+        }
+
+        .not-measured input {
+            vertical-align: middle;
+            margin-right: 2px;
+        }
+
+        .slider-container.disabled {
+            opacity: 0.35;
+            pointer-events: none;
         }
 
         .slider-container .slider-value {
@@ -152,7 +187,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .form-group-toggle > label {
@@ -221,7 +256,7 @@
         }
 
         .toggle-switch input:checked + .toggle-slider {
-            background-color: #0039AB;
+            background-color: var(--theme);
         }
 
         .toggle-switch input:checked + .toggle-slider:before {
@@ -230,8 +265,8 @@
 
         .toggle-label {
             font-size: 11px;
-            color: #333;
-            font-weight: 700;
+            color: var(--text-3);
+            font-weight: 500;
             margin-left: 8px;
             min-width: 28px;
             text-align: right;
@@ -242,7 +277,7 @@
             appearance: none;
             width: 18px;
             height: 18px;
-            background: #0039AB;
+            background: var(--theme);
             border-radius: 50%;
             cursor: pointer;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -256,7 +291,7 @@
         .slider-container input[type="range"]::-moz-range-thumb {
             width: 18px;
             height: 18px;
-            background: #0039AB;
+            background: var(--theme);
             border-radius: 50%;
             cursor: pointer;
             border: none;
@@ -266,9 +301,9 @@
         .slider-value {
             width: 65px;
             padding: 4px 8px;
-            background: #0039AB;
+            background: var(--theme);
             color: white;
-            border: 2px solid #0039AB;
+            border: 2px solid var(--theme);
             border-radius: 4px;
             font-size: 12px;
             font-weight: 700;
@@ -284,20 +319,20 @@
 
         .slider-value:focus {
             outline: none;
-            background: white;
-            color: #0039AB;
+            background: var(--card);
+            color: var(--theme);
         }
 
         /* Sub-section headers for grouping */
         .subsection-header {
             font-size: 11px;
             font-weight: 600;
-            color: #0039AB;
+            color: var(--theme);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin: 12px 0 8px 0;
+            margin: 10px 0 6px 0;
             padding-bottom: 4px;
-            border-bottom: 1px solid #e0e0e0;
+            border-bottom: 1px solid var(--line);
             grid-column: 1 / -1;
         }
 
@@ -307,22 +342,21 @@
 
         .run-button {
             width: 100%;
-            padding: 12px 20px;
-            margin-top: 15px;
-            background: linear-gradient(135deg, #0039AB 0%, #0039AB 100%);
+            padding: 10px 20px;
+            margin-top: 10px;
+            background: var(--theme);
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 14px;
+            border-radius: var(--r-ctl);
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.2px;
         }
 
         .run-button:hover {
-            background: linear-gradient(135deg, #0039AB 0%, #0039AB 100%);
+            background: var(--theme-dark);
             box-shadow: 0 4px 15px rgba(0, 57, 171, 0.3);
             transform: translateY(-1px);
         }
@@ -342,20 +376,20 @@
         .ecg-section {
             margin-top: 8px;
             padding-top: 8px;
-            border-top: 1px dashed #e0e0e0;
+            border-top: 1px dashed var(--line);
         }
 
         .ecg-upload-box {
-            border: 2px dashed #d0d0d0;
-            border-radius: 6px;
-            background: #fafafa;
+            border: 2px dashed #C9CED6;
+            border-radius: var(--r-ctl);
+            background: var(--panel);
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .ecg-upload-box:hover {
-            border-color: #bbb;
-            background: #f5f5f5;
+            border-color: #B4BAC4;
+            background: var(--panel);
         }
 
         .ecg-upload-content {
@@ -367,6 +401,39 @@
             gap: 2px;
         }
 
+        .ecg-upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .ecg-icon {
+            width: 30px;
+            height: 22px;
+            color: #b0b0b0;
+        }
+
+        .ecg-upload-title {
+            font-size: 12px;
+            color: var(--text-2);
+            font-weight: 600;
+        }
+
+        .ecg-upload-hint {
+            font-size: 11px;
+            color: var(--text-3);
+            text-align: center;
+        }
+
+        .ecg-upload-box.selected {
+            border-color: #28a745;
+            background: #f3fbf5;
+        }
+
+        .ecg-upload-box.selected .ecg-icon {
+            color: #28a745;
+        }
+
         .ecg-button-disabled {
             background: #9e9e9e !important;
             opacity: 0.7;
@@ -374,37 +441,39 @@
 
         .column {
             overflow-y: auto;
-            padding: 10px;
-            border-radius: 10px;
+            padding: 4px;
+            border-radius: var(--r-card);
             min-height: 0;
         }
 
         .variable-group {
             padding: 12px;
-            background: white;
-            border-radius: 10px;
+            background: var(--card);
+            border-radius: var(--r-card);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            height: 100%;
+            height: auto; /* card ends where its content ends */
         }
 
-        .variable-group h2 {
-            color: #0039AB;
+        .variable-group h2,
+        .results-section h2 {
+            color: var(--theme);
             font-size: 16px;
             margin-bottom: 12px;
             padding-bottom: 6px;
-            border-bottom: 1px solid #e0e0e0;
+            border-bottom: 1px solid var(--line);
             position: sticky;
             top: 0;
-            background: white;
+            background: var(--card);
             z-index: 10;
         }
 
         .results-section {
-            padding: 10px;
-            background: white;
-            border-radius: 10px;
+            padding: 12px;
+            background: var(--card);
+            border-radius: var(--r-card);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            height: 100%;
+            height: auto;
+            max-height: 100%;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -412,20 +481,21 @@
         }
 
         .results-subsection {
-            background: #f8f9fa;
-            border-radius: 8px;
+            background: var(--panel);
+            border-radius: var(--r-ctl);
             padding: 8px;
             display: flex;
             flex-direction: column;
         }
 
+        /* each box grows to fit its content; the whole column scrolls if needed */
         .results-subsection.model-results {
-            flex: 2;
+            flex: 0 0 auto;
             min-height: 110px;
         }
 
         .results-subsection.clinical-results {
-            flex: 1;
+            flex: 0 0 auto;
             min-height: 80px;
         }
 
@@ -447,13 +517,13 @@
             min-width: 70px;
             font-size: 12px;
             font-weight: 500;
-            color: #333;
+            color: var(--text);
         }
 
         .prob-bar-container {
             flex: 1;
             height: 18px;
-            background: #e9ecef;
+            background: var(--track);
             border-radius: 4px;
             overflow: hidden;
         }
@@ -464,7 +534,7 @@
             transition: width 0.4s ease;
         }
 
-        .prob-bar.yes { background: #0039AB; }
+        .prob-bar.yes { background: var(--theme); }
         .prob-bar.no { background: #9e9e9e; }
         .prob-bar.discharge { background: #7DD899; }
         .prob-bar.medical { background: #FFE082; }
@@ -477,7 +547,7 @@
 
         .prob-row-highlight .prob-value {
             font-weight: 800;
-            font-size: 15px;
+            font-size: 13px;
             color: #000;
         }
 
@@ -487,11 +557,52 @@
 
         .prob-value {
             min-width: 45px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
-            color: #333;
+            color: var(--text);
             text-align: right;
         }
+
+        /* Combined Core vs Full results */
+        #resultsBars { white-space: normal; }
+        .cmp-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-2);
+            margin-bottom: 2px;
+        }
+        .cmp-head .spacer { flex: 1; }
+        .cmp-col { min-width: 45px; text-align: right; white-space: nowrap; }
+        .sw {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            background: var(--theme);
+            margin-right: 3px;
+            vertical-align: middle;
+        }
+        .sw.core { opacity: 0.45; }
+        .prob-bar-container.dual {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            height: 18px;
+            background: transparent;
+            border-radius: 0;
+        }
+        .prob-bar-container.dual .track {
+            flex: 1;
+            background: var(--track);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .prob-bar.core { opacity: 0.5; }
+        .cmp-row .prob-value { font-size: 13px; font-weight: 600; }
+        .cmp-row .prob-value.prob-top { font-weight: 800; color: #000; }
 
         /* Input with unit suffix */
         .input-with-unit {
@@ -507,40 +618,40 @@
         .input-unit {
             position: absolute;
             right: 8px;
-            font-size: 10px;
-            color: #999;
+            font-size: 11px;
+            color: var(--text-3);
             pointer-events: none;
         }
 
         .results-subsection h3 {
-            color: #0039AB;
+            color: var(--theme);
             font-size: 13px;
             font-weight: 700;
             margin: 0 0 6px 0;
             padding-bottom: 4px;
-            border-bottom: 1px solid #d0d5dd;
+            border-bottom: 1px solid var(--line);
             flex-shrink: 0;
         }
 
         .results-box {
             background: #ffffff;
-            border-radius: 6px;
+            border-radius: var(--r-ctl);
             padding: 8px;
-            color: #333;
+            color: var(--text);
             font-size: 11px;
             line-height: 1.5;
             transition: all 0.3s ease;
             white-space: pre-wrap;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            flex: 1;
-            overflow-y: auto;
+            flex: 0 0 auto;
+            overflow: visible;
             display: flex;
             flex-direction: column;
         }
 
         .results-box.active {
             background: #ffffff;
-            border-color: #0039AB;
+            border-color: var(--theme);
         }
 
         .results-box p {
@@ -548,7 +659,7 @@
         }
 
         .placeholder {
-            color: #999;
+            color: var(--text-3);
             font-style: italic;
         }
 
@@ -568,7 +679,7 @@
             align-items: center;
             padding: 4px 20px;
             margin-bottom: 8px;
-            border-bottom: 2px solid #e0e0e0;
+            border-bottom: 2px solid var(--line);
             flex-shrink: 0;
         }
 
@@ -591,12 +702,12 @@
         .logo-placeholder {
             width: 180px;
             height: 80px;
-            border: 2px dashed #0039AB;
-            border-radius: 8px;
+            border: 2px dashed var(--theme);
+            border-radius: var(--r-ctl);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #0039AB;
+            color: var(--theme);
             font-size: 12px;
             font-weight: 600;
             text-align: center;
@@ -621,17 +732,17 @@
         }
 
         .captcha-modal {
-            background: white;
-            border-radius: 12px;
+            background: var(--card);
+            border-radius: var(--r-card);
             padding: 30px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
             text-align: center;
-            max-width: 320px;
-            width: 90%;
+            max-width: 380px;
+            width: 92%;
         }
 
         .captcha-modal h3 {
-            color: #0039AB;
+            color: var(--theme);
             margin: 0 0 20px 0;
             font-size: 18px;
         }
@@ -639,15 +750,67 @@
         .captcha-question {
             font-size: 24px;
             font-weight: 700;
-            color: #333;
+            color: var(--text);
             margin-bottom: 20px;
+        }
+
+        .captcha-text {
+            font-size: 13px;
+            color: var(--text-2);
+            margin-bottom: 14px;
+        }
+
+        .turnstile-box {
+            min-height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .turnstile-preview {
+            width: 300px;
+            padding: 14px 10px;
+            border: 1px dashed #C9CED6;
+            border-radius: var(--r-ctl);
+            background: var(--panel);
+            font-size: 11px;
+            color: var(--text-3);
+            line-height: 1.5;
+        }
+
+        .access-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 9px 12px;
+            border: 2px solid var(--line);
+            border-radius: var(--r-ctl);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .access-input:focus {
+            outline: none;
+            border-color: var(--theme);
+            box-shadow: 0 0 0 3px var(--theme-tint);
+        }
+
+        .captcha-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .captcha-footer {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-3);
         }
 
         .captcha-input {
             width: 100px;
             padding: 10px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
+            border: 2px solid var(--line);
+            border-radius: var(--r-ctl);
             font-size: 20px;
             text-align: center;
             margin-bottom: 15px;
@@ -655,23 +818,23 @@
 
         .captcha-input:focus {
             outline: none;
-            border-color: #0039AB;
+            border-color: var(--theme);
         }
 
         .captcha-btn {
             padding: 10px 30px;
-            background: #0039AB;
+            background: var(--theme);
             color: white;
             border: none;
-            border-radius: 8px;
-            font-size: 14px;
+            border-radius: var(--r-ctl);
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             margin-right: 10px;
         }
 
         .captcha-btn:hover {
-            background: #002A80;
+            background: var(--theme-dark);
         }
 
         .captcha-btn.cancel {
@@ -685,7 +848,7 @@
         .captcha-status {
             display: block;
             margin-top: 15px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             min-height: 20px;
         }
@@ -701,7 +864,7 @@
         /* Warning Banner */
         .warning-banner {
             background: #FFF3CD;
-            border-bottom: 1px solid #FFECB5;
+            border-bottom: 1px solid #FFE8A3;
             padding: 8px 40px 8px 16px;
             display: flex;
             align-items: center;
@@ -748,10 +911,10 @@
 
         /* Clinical Recommendations Styling */
         .clinical-recommendation {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
             padding: 8px 12px;
-            border-radius: 6px;
+            border-radius: var(--r-ctl);
             margin-bottom: 8px;
         }
 
@@ -775,7 +938,7 @@
 
         .clinical-details {
             font-size: 12px;
-            color: #555;
+            color: var(--text-2);
             line-height: 1.5;
             margin-top: 4px;
         }
@@ -802,15 +965,15 @@
         .loading-spinner {
             width: 50px;
             height: 50px;
-            border: 4px solid #e0e0e0;
-            border-top: 4px solid #0039AB;
+            border: 4px solid var(--line);
+            border-top: 4px solid var(--theme);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
 
         .loading-text {
             margin-top: 15px;
-            color: #0039AB;
+            color: var(--theme);
             font-weight: 600;
         }
 
@@ -818,7 +981,26 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-    </style>
+    
+        .results-section h2 { margin-bottom: 0; }
+        .results-subsection h3 {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .soon-tag {
+            margin-left: 6px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--track);
+            color: var(--text-3);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+</style>
 </head>
 <body>
     <!-- Loading Overlay -->
@@ -830,14 +1012,13 @@
     <div class="container">
         <!-- Warning Banner -->
         <div class="warning-banner" id="warningBanner">
-            <span class="warning-banner-icon">⚠️⚠️</span>
+            <span class="warning-banner-icon">⚠️</span>
             <span class="warning-banner-text">Pre-release version. Research use only. Clinical decisions MUST NOT be based on this tool.</span>
             <button class="warning-banner-close" onclick="dismissWarning()" aria-label="Dismiss">&times;</button>
         </div>
 
         <div class="title-container">
             <div class="title-main">SMART-ACS</div>
-            <!-- <div class="title-sub">System for Machine-Assisted Risk and Treatment in Acute Coronary Syndrome</div> -->
             <div class="title-sub">System for Machine-Assisted Recommendation for Treatment in Acute Coronary Syndrome</div>
         </div>
         
@@ -855,15 +1036,15 @@
                 <label for="age_group">Age Group</label>
                 <select id="age_group">
                     <option value="">-- Select --</option>
-                    <option value="0">18-25</option>
-                    <option value="1">26-30</option>
-                    <option value="3">31-40</option>
-                    <option value="4" selected>41-50</option>
-                    <option value="5">51-60</option>
-                    <option value="6">61-70</option>
-                    <option value="7">71-80</option>
-                    <option value="8">81-89</option>
-                    <option value="9">90+</option>
+                    <option value="18-25">18-25</option>
+                    <option value="26-30">26-30</option>
+                    <option value="31-40">31-40</option>
+                    <option value="41-50" selected>41-50</option>
+                    <option value="51-60">51-60</option>
+                    <option value="61-70">61-70</option>
+                    <option value="71-80">71-80</option>
+                    <option value="81-89">81-89</option>
+                    <option value="90+">90+</option>
                 </select>
             </div>
 
@@ -871,8 +1052,8 @@
                 <label for="sex">Sex</label>
                 <select id="sex">
                     <option value="">-- Select --</option>
-                    <option value="1" selected>Male</option>
-                    <option value="0">Female</option>
+                    <option value="male" selected>Male</option>
+                    <option value="female">Female</option>
                 </select>
             </div>
 
@@ -880,32 +1061,10 @@
                 <label for="ethnicity">Ethnicity</label>
                 <select id="ethnicity">
                     <option value="">-- Select --</option>
-                    <option value="0" selected>Bangladeshi</option>
-                    <option value="1">British</option>
-                    <option value="2">Any other White</option>
-                    <option value="3">Pakistani</option>
-                    <option value="4">African</option>
-                    <option value="5">Indian</option>
-                    <option value="6">Any other Asian</option>
-                    <option value="7">Any other ethnic</option>
-                    <option value="8">Caribbean</option>
-                    <option value="9">Any other Black</option>
-                    <option value="10">Not stated</option>
-                    <option value="11">Any other mixed</option>
-                    <option value="12">Irish</option>
-                    <option value="13">Chinese</option>
-                    <option value="14">White and Black Caribbean</option>
-                    <option value="15">White and Black African</option>
-                    <option value="16">White and Asian</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="living_location">Location</label>
-                <select id="living_location">
-                    <option value="">-- Select --</option>
-                    <option value="1" selected>East London UK</option>
-                    <option value="0">Sweden</option>
+                    <option value="White">White</option>
+                    <option value="Asian" selected>Asian</option>
+                    <option value="Black">Black</option>
+                    <option value="Other">Other / not stated</option>
                 </select>
             </div>
 
@@ -924,6 +1083,17 @@
             </div>
 
             <div class="form-group-toggle">
+                <label>Hypertension</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="htn" value="1">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label" id="htn_label">No</span>
+                </div>
+            </div>
+
+            <div class="form-group-toggle">
                 <label>Diabetes</label>
                 <div class="toggle-container">
                     <label class="toggle-switch">
@@ -935,7 +1105,7 @@
             </div>
 
             <div class="form-group-toggle">
-                <label>Ischemic Heart Disease</label>
+                <label>Ischaemic Heart Disease</label>
                 <div class="toggle-container">
                     <label class="toggle-switch">
                         <input type="checkbox" id="history_of_ischaemic_heart_disease" value="1">
@@ -946,7 +1116,7 @@
             </div>
 
             <div class="form-group-toggle">
-                <label>Cardiovascular Disease</label>
+                <label>Cerebrovascular Disease</label>
                 <div class="toggle-container">
                     <label class="toggle-switch">
                         <input type="checkbox" id="history_of_cerebrovascular_disease" value="1">
@@ -1003,16 +1173,6 @@
                 </div>
             </div>
 
-            <div class="form-group-inline">
-                <label for="killip_classification">Killip Class</label>
-                <select id="killip_classification">
-                    <option value="">-- Select --</option>
-                    <option value="0" selected>I - No HF</option>
-                    <option value="1">II - Mild HF</option>
-                    <option value="2">III - Pulm. edema</option>
-                    <option value="3">IV - Shock</option>
-                </select>
-            </div>
             </div>
             
             <button type="button" class="run-button" onclick="runCore()">Run Core Model</button>
@@ -1025,29 +1185,29 @@
             <h2>Add-on Variables</h2>
             
             <div class="form-group">
-                <label for="first_troponin_level">1st Troponin</label>
+                <label for="first_troponin_level">1st hs-cTnT</label>
                 <div class="slider-container">
-                    <input type="range" id="first_troponin_level" min="0" max="2000" step="0.1" value="24.00" oninput="updateSliderValue(this)">
+                    <input type="range" id="first_troponin_level" min="0" max="2000" step="1" value="24" oninput="updateSliderValue(this)">
                     <div class="input-with-unit">
-                        <input type="number" class="slider-value" id="first_troponin_level_value" value="24.00" min="0" max="2000" step="0.1" oninput="updateSliderFromInput(this, 'first_troponin_level')">
-                        <span class="input-unit">ng/mL</span>
+                        <input type="number" class="slider-value" id="first_troponin_level_value" value="24" min="0" max="100000" step="1" oninput="updateSliderFromInput(this, 'first_troponin_level')">
+                        <span class="input-unit">ng/L</span>
                     </div>
                 </div>
             </div>
 
             <div class="form-group">
-                <label for="haemoglobin_level">Haemoglobin</label>
+                <label for="haemoglobin_level">Haemoglobin <span class="not-measured"><input type="checkbox" id="haemoglobin_level_nm" onchange="toggleNotMeasured('haemoglobin_level')"> not measured</span></label>
                 <div class="slider-container">
-                    <input type="range" id="haemoglobin_level" min="3" max="20" step="0.1" value="13.5" oninput="updateSliderValue(this)">
+                    <input type="range" id="haemoglobin_level" min="30" max="200" step="1" value="135" oninput="updateSliderValue(this)">
                     <div class="input-with-unit">
-                        <input type="number" class="slider-value" id="haemoglobin_level_value" value="13.5" min="3" max="20" step="0.1" oninput="updateSliderFromInput(this, 'haemoglobin_level')">
-                        <span class="input-unit">g/dL</span>
+                        <input type="number" class="slider-value" id="haemoglobin_level_value" value="135" min="30" max="200" step="1" oninput="updateSliderFromInput(this, 'haemoglobin_level')">
+                        <span class="input-unit">g/L</span>
                     </div>
                 </div>
             </div>
 
             <div class="form-group">
-                <label for="estimated_glomerular_filtration_rate">eGFR</label>
+                <label for="estimated_glomerular_filtration_rate">eGFR <span class="not-measured"><input type="checkbox" id="estimated_glomerular_filtration_rate_nm" onchange="toggleNotMeasured('estimated_glomerular_filtration_rate')"> not measured</span></label>
                 <div class="slider-container">
                     <input type="range" id="estimated_glomerular_filtration_rate" min="0" max="100" step="1" value="91" oninput="updateSliderValue(this)">
                     <div class="input-with-unit">
@@ -1058,44 +1218,52 @@
             </div>
 
             <div class="form-group">
-                <label for="lactate_level">Lactate</label>
+                <label for="lactate_level">Lactate <span class="not-measured"><input type="checkbox" id="lactate_level_nm" onchange="toggleNotMeasured('lactate_level')"> not measured</span></label>
                 <div class="slider-container">
-                    <input type="range" id="lactate_level" min="0" max="15" step="0.1" value="1.0" oninput="updateSliderValue(this)">
+                    <input type="range" id="lactate_level" min="0.1" max="15" step="0.1" value="1.0" oninput="updateSliderValue(this)">
                     <div class="input-with-unit">
-                        <input type="number" class="slider-value" id="lactate_level_value" value="1.0" min="0" max="15" step="0.1" oninput="updateSliderFromInput(this, 'lactate_level')">
+                        <input type="number" class="slider-value" id="lactate_level_value" value="1.0" min="0.1" max="15" step="0.1" oninput="updateSliderFromInput(this, 'lactate_level')">
                         <span class="input-unit">mmol/L</span>
                     </div>
                 </div>
             </div>
 
-            <div class="form-group-toggle">
-                <label>Signs of Ischemia on ECG</label>
-                <div class="toggle-container">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="signs_of_ischemia_from_ecg" value="1">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label" id="signs_of_ischemia_from_ecg_label">No</span>
-                </div>
+            <div class="form-group-inline">
+                <label for="signs_of_ischemia_from_ecg">Signs of Ischaemia on ECG</label>
+                <select id="signs_of_ischemia_from_ecg">
+                    <option value="no" selected>No</option>
+                    <option value="yes">Yes</option>
+                    <option value="na">Not available</option>
+                </select>
             </div>
 
             <button type="button" class="run-button" onclick="runFull()">Run Full Model</button>
 
             <!-- ECG Waveform Upload Section (Under Development) -->
             <div class="ecg-section">
-                <div class="subsection-header" style="margin-top: 16px;">ECG Waveform Data<span style="font-size: 9px; font-weight: 400; color: #999;">(🚧 Coming Soon in v2 🚧)</span></div>
+                <div class="subsection-header" style="margin-top: 16px;">ECG Data (waveform or image)<span class="soon-tag">Coming soon</span></div>
                 
                 <div class="form-group">
-                    <label>Upload ECG Data</label>
-                    <div class="ecg-upload-box" id="ecgUploadBox">
-                        <input type="file" id="ecg_file" accept=".xml,.csv,.dat,.hea,.edf" style="display: none;">
-                        <div class="ecg-upload-content" onclick="document.getElementById('ecg_file').click()">
-                            <span style="font-size: 24px; color: #ccc;">📄</span>
-                            <span style="font-size: 12px; color: #999;">Click to upload ECG file</span>
-                            <span style="font-size: 10px; color: #bbb;">(.dicom, .dat)</span>
+                    <label>Upload ECG Data <span style="color: var(--text-3)">(either)</span></label>
+                    <div class="ecg-upload-grid">
+                        <div class="ecg-upload-box" id="ecgWaveBox">
+                            <input type="file" id="ecg_file" accept=".xml,.csv,.dat,.hea,.edf,.dcm" style="display: none;">
+                            <div class="ecg-upload-content" data-input="ecg_file" data-hint=".xml .csv .dat/.hea .edf .dcm">
+                                <svg class="ecg-icon" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,13 8,13 10,9 12,13 14,13 16,2 18,22 20,13 23,13 25,10 27,13 31,13"/></svg>
+                                <span class="ecg-upload-title">Waveform file</span>
+                                <span class="ecg-upload-hint">.xml .csv .dat/.hea .edf .dcm</span>
+                            </div>
+                        </div>
+                        <div class="ecg-upload-box" id="ecgImageBox">
+                            <input type="file" id="ecg_image" accept="image/*,.pdf" capture="environment" style="display: none;">
+                            <div class="ecg-upload-content" data-input="ecg_image" data-hint="photo or scan: .jpg .png .pdf">
+                                <svg class="ecg-icon" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="24" height="20" rx="2"/><polyline points="7,15 11,15 12.5,12 14,15 16,15 17.5,7 19,19 20.5,15 25,15"/></svg>
+                                <span class="ecg-upload-title">ECG image</span>
+                                <span class="ecg-upload-hint">photo or scan: .jpg .png .pdf</span>
+                            </div>
                         </div>
                     </div>
-                    <div id="ecg_filename" style="font-size: 11px; color: #666; margin-top: 4px; display: none;"></div>
+                    <div id="ecg_filename" style="font-size: 11px; color: var(--text-2); margin-top: 4px; display: none;"></div>
                 </div>
 
                 <button type="button" class="run-button ecg-button-disabled" disabled>Run AI-ECG Model</button>
@@ -1106,6 +1274,7 @@
             <!-- Right Column: Results -->
             <div class="column">
                 <div class="results-section">
+                    <h2>Results</h2>
                     <!-- Clinical Decision Suggestions Section - At top for clinician focus -->
                     <div class="results-subsection clinical-results">
                         <h3>Clinical Decision Suggestion</h3>
@@ -1114,82 +1283,47 @@
                         </div>
                     </div>
 
-                    <!-- Core Model Results Section -->
+                    <!-- Combined Model Results Section (Core vs Full) -->
                     <div class="results-subsection model-results">
-                        <h3>Core Model Results</h3>
-                        <div class="results-box" id="coreResultsBox">
-                            <p class="placeholder" id="corePlaceholder">Run Core Model to see results...</p>
-                            <div id="coreResultsBars" style="display: none;">
-                                <div style="font-size: 11px; font-weight: 600; color: #0039AB; margin-bottom: 4px;">Revascularisation</div>
+                        <h3>Model Results</h3>
+                        <div class="results-box" id="modelResultsBox">
+                            <p class="placeholder" id="resultsPlaceholder">Run the Core or Full Model to see results...</p>
+                            <div id="resultsBars" style="display: none;">
+                                <div class="cmp-head"><span class="spacer"></span><span class="cmp-col"><i class="sw core"></i>Core</span><span class="cmp-col"><i class="sw"></i>Full</span></div>
+                                <div style="font-size: 11px; font-weight: 600; color: var(--theme); margin-bottom: 4px;">Revascularisation</div>
                                 <div class="probability-bars">
-                                    <div class="prob-row">
+                                    <div class="prob-row cmp-row">
                                         <span class="prob-label">Yes</span>
-                                        <div class="prob-bar-container"><div class="prob-bar yes" id="coreRevascYes" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="coreRevascYesVal">0%</span>
+                                        <div class="prob-bar-container dual"><div class="track"><div class="prob-bar yes core" id="coreRevascYes" style="width: 0%"></div></div><div class="track"><div class="prob-bar yes" id="fullRevascYes" style="width: 0%"></div></div></div>
+                                        <span class="prob-value" id="coreRevascYesVal">–</span>
+                                        <span class="prob-value" id="fullRevascYesVal">–</span>
                                     </div>
-                                    <div class="prob-row">
+                                    <div class="prob-row cmp-row">
                                         <span class="prob-label">No</span>
-                                        <div class="prob-bar-container"><div class="prob-bar no" id="coreRevascNo" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="coreRevascNoVal">0%</span>
+                                        <div class="prob-bar-container dual"><div class="track"><div class="prob-bar no core" id="coreRevascNo" style="width: 0%"></div></div><div class="track"><div class="prob-bar no" id="fullRevascNo" style="width: 0%"></div></div></div>
+                                        <span class="prob-value" id="coreRevascNoVal">–</span>
+                                        <span class="prob-value" id="fullRevascNoVal">–</span>
                                     </div>
                                 </div>
-                                <div style="font-size: 11px; font-weight: 600; color: #0039AB; margin: 8px 0 4px 0;">Treatment</div>
+                                <div style="font-size: 11px; font-weight: 600; color: var(--theme); margin: 8px 0 4px 0;">Treatment</div>
                                 <div class="probability-bars">
-                                    <div class="prob-row">
+                                    <div class="prob-row cmp-row">
                                         <span class="prob-label">Discharge</span>
-                                        <div class="prob-bar-container"><div class="prob-bar discharge" id="coreTreatDischarge" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="coreTreatDischargeVal">0%</span>
+                                        <div class="prob-bar-container dual"><div class="track"><div class="prob-bar discharge core" id="coreTreatDischarge" style="width: 0%"></div></div><div class="track"><div class="prob-bar discharge" id="fullTreatDischarge" style="width: 0%"></div></div></div>
+                                        <span class="prob-value" id="coreTreatDischargeVal">–</span>
+                                        <span class="prob-value" id="fullTreatDischargeVal">–</span>
                                     </div>
-                                    <div class="prob-row">
+                                    <div class="prob-row cmp-row">
                                         <span class="prob-label">Medical</span>
-                                        <div class="prob-bar-container"><div class="prob-bar medical" id="coreTreatMedical" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="coreTreatMedicalVal">0%</span>
+                                        <div class="prob-bar-container dual"><div class="track"><div class="prob-bar medical core" id="coreTreatMedical" style="width: 0%"></div></div><div class="track"><div class="prob-bar medical" id="fullTreatMedical" style="width: 0%"></div></div></div>
+                                        <span class="prob-value" id="coreTreatMedicalVal">–</span>
+                                        <span class="prob-value" id="fullTreatMedicalVal">–</span>
                                     </div>
-                                    <div class="prob-row">
+                                    <div class="prob-row cmp-row">
                                         <span class="prob-label">Invasive</span>
-                                        <div class="prob-bar-container"><div class="prob-bar invasive" id="coreTreatInvasive" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="coreTreatInvasiveVal">0%</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Full Model Results Section -->
-                    <div class="results-subsection model-results">
-                        <h3>Full Model Results</h3>
-                        <div class="results-box" id="fullResultsBox">
-                            <p class="placeholder" id="fullPlaceholder">Run Full Model to see results...</p>
-                            <div id="fullResultsBars" style="display: none;">
-                                <div style="font-size: 11px; font-weight: 600; color: #0039AB; margin-bottom: 4px;">Revascularisation</div>
-                                <div class="probability-bars">
-                                    <div class="prob-row">
-                                        <span class="prob-label">Yes</span>
-                                        <div class="prob-bar-container"><div class="prob-bar yes" id="fullRevascYes" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="fullRevascYesVal">0%</span>
-                                    </div>
-                                    <div class="prob-row">
-                                        <span class="prob-label">No</span>
-                                        <div class="prob-bar-container"><div class="prob-bar no" id="fullRevascNo" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="fullRevascNoVal">0%</span>
-                                    </div>
-                                </div>
-                                <div style="font-size: 11px; font-weight: 600; color: #0039AB; margin: 8px 0 4px 0;">Treatment</div>
-                                <div class="probability-bars">
-                                    <div class="prob-row">
-                                        <span class="prob-label">Discharge</span>
-                                        <div class="prob-bar-container"><div class="prob-bar discharge" id="fullTreatDischarge" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="fullTreatDischargeVal">0%</span>
-                                    </div>
-                                    <div class="prob-row">
-                                        <span class="prob-label">Medical</span>
-                                        <div class="prob-bar-container"><div class="prob-bar medical" id="fullTreatMedical" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="fullTreatMedicalVal">0%</span>
-                                    </div>
-                                    <div class="prob-row">
-                                        <span class="prob-label">Invasive</span>
-                                        <div class="prob-bar-container"><div class="prob-bar invasive" id="fullTreatInvasive" style="width: 0%"></div></div>
-                                        <span class="prob-value" id="fullTreatInvasiveVal">0%</span>
+                                        <div class="prob-bar-container dual"><div class="track"><div class="prob-bar invasive core" id="coreTreatInvasive" style="width: 0%"></div></div><div class="track"><div class="prob-bar invasive" id="fullTreatInvasive" style="width: 0%"></div></div></div>
+                                        <span class="prob-value" id="coreTreatInvasiveVal">–</span>
+                                        <span class="prob-value" id="fullTreatInvasiveVal">–</span>
                                     </div>
                                 </div>
                             </div>
@@ -1202,41 +1336,51 @@
         <!-- Logo Footer -->
         <div class="logo-header" style="margin-top: 8px; border-top: 1px solid #e0e0e0; border-bottom: none; padding-top: 8px;">
             <div class="logo-container">
-                <img src="https://i0.wp.com/www.john-lab.org/wp-content/uploads/2023/12/QM_sub-brand_DERI_Blue_wp-1-1024x263.webp?resize=1024%2C263&ssl=1" alt="QMUL Logo">
+                <img src="https://i0.wp.com/www.john-lab.org/wp-content/uploads/2023/12/QM_sub-brand_DERI_Blue_wp-1-1024x263.webp?resize=1024%2C263&ssl=1" alt="QMUL Digital Environment Research Institute logo">
             </div>
             <div class="logo-container">
-                <img src="https://www.russellgroup.ac.uk/sites/default/files/2025-02/QM_logo_Blue_RGB_0.png" alt="QMUL Logo">
+                <img src="https://www.russellgroup.ac.uk/sites/default/files/2025-02/QM_logo_Blue_RGB_0.png" alt="Queen Mary University of London logo">
             </div>
             <div class="logo-container">
-                <img src="https://artsanactesting.co.uk/cvd-hub-wordpress/wp-content/uploads/2020/11/logo.png" alt="QMUL Logo">
+                <img src="https://artsanactesting.co.uk/cvd-hub-wordpress/wp-content/uploads/2020/11/logo.png" alt="CVD hub logo">
             </div>
         </div>
     </div>
 
-    <!-- Human Verification Modal -->
+    <!-- Human Verification Modal (Cloudflare Turnstile) -->
     <div class="captcha-overlay" id="captchaOverlay">
         <div class="captcha-modal">
-            <h3>Human Verification</h3>
-            <div class="captcha-question" id="captchaQuestion"></div>
-            <input type="number" class="captcha-input" id="captchaInput" placeholder="?" onkeypress="if(event.key==='Enter')verifyCaptcha()">
+            <h3>Access &amp; Verification</h3>
+            <p class="captcha-text">Enter the access password and confirm you are human to run the model.</p>
+            <input type="password" id="accessPassword" class="access-input" placeholder="Access password" autocomplete="current-password">
+            <div id="turnstileWidget" class="turnstile-box"></div>
             <div>
-                <button type="button" class="captcha-btn" onclick="verifyCaptcha()">Verify</button>
                 <button type="button" class="captcha-btn cancel" onclick="closeCaptcha()">Cancel</button>
+                <button type="button" class="captcha-btn" id="unlockBtn" onclick="unlockAndRun()">Continue</button>
             </div>
             <span class="captcha-status" id="captchaStatus"></span>
+            <div class="captcha-footer">Model file is encrypted · Protected by Cloudflare Turnstile</div>
         </div>
     </div>
 
+    <!-- Cloudflare Turnstile (explicit render) -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
     <!-- Load XGBoost inference scripts -->
-    <script src="js/xgboost-inference.js"></script>
+    <script src="js/smartacs.js"></script>
 
     <script>
-        // Model Manager instance
-        let modelManager = null;
+        // SMART-ACS V3b model (js/smartacs.js; verified against xgboost on the full test set).
+        // The model file is AES-256 encrypted; it is unlocked in the browser with the access password.
+        let model = null;
+        let encryptedModel = null;
 
-        // Initialize model manager on page load
-        async function initModels() {
-            modelManager = new ModelManager('./models');
+        function initModels() {
+            if (!encryptedModel) {
+                encryptedModel = SmartACS.Model.fetchEncrypted('./models/smartacs_v3b.enc.txt')
+                    .catch(e => { encryptedModel = null; throw e; });
+            }
+            return encryptedModel;
         }
 
         // Show/hide loading overlay
@@ -1259,21 +1403,28 @@
             // Initialize models
             initModels();
 
-            const ecgFileInput = document.getElementById('ecg_file');
-            if (ecgFileInput) {
-                ecgFileInput.addEventListener('change', function() {
+            const ecgInputs = ['ecg_file', 'ecg_image'];
+            document.querySelectorAll('.ecg-upload-content').forEach(box => {
+                box.addEventListener('click', () => document.getElementById(box.dataset.input).click());
+            });
+            ecgInputs.forEach(id => {
+                document.getElementById(id).addEventListener('change', function() {
                     const filenameDiv = document.getElementById('ecg_filename');
-                    const uploadContent = document.querySelector('.ecg-upload-content');
                     if (this.files && this.files[0]) {
-                        filenameDiv.textContent = '📎 ' + this.files[0].name;
+                        // only one ECG source at a time: clear the other input
+                        ecgInputs.filter(o => o !== id).forEach(o => { document.getElementById(o).value = ''; });
+                        filenameDiv.textContent = '📎 ' + this.files[0].name + (id === 'ecg_image' ? ' (image)' : ' (waveform)');
                         filenameDiv.style.display = 'block';
-                        uploadContent.innerHTML = '<span style="font-size: 24px; color: #28a745;">✓</span><span style="font-size: 12px; color: #28a745;">File selected</span><span style="font-size: 10px; color: #999;">Click to change</span>';
                     } else {
                         filenameDiv.style.display = 'none';
-                        uploadContent.innerHTML = '<span style="font-size: 24px; color: #ccc;">📄</span><span style="font-size: 12px; color: #999;">Click to upload ECG file</span><span style="font-size: 10px; color: #bbb;">(.xml, .csv, .dat, .edf)</span>';
                     }
+                    document.querySelectorAll('.ecg-upload-content').forEach(box => {
+                        const has = document.getElementById(box.dataset.input).files.length > 0;
+                        box.closest('.ecg-upload-box').classList.toggle('selected', has);
+                        box.querySelector('.ecg-upload-hint').textContent = has ? 'Selected · click to change' : box.dataset.hint;
+                    });
                 });
-            }
+            });
         });
 
         // Format clinical recommendation with color coding based on treatment probabilities
@@ -1305,102 +1456,83 @@
                 const lowerText = text.toLowerCase();
                 if (lowerText.includes('discharge') || lowerText.includes('no intervention')) {
                     recommendationClass = 'safe';
-                    primaryRecommendation = 'Discharge Recommended';
+                    primaryRecommendation = 'No treatment for ACS is recommended';
                 } else if (lowerText.includes('invasive') || lowerText.includes('urgent')) {
                     recommendationClass = 'intervention';
-                    primaryRecommendation = 'Invasive Management Recommended';
+                    primaryRecommendation = 'Invasive management is recommended';
                 } else {
                     recommendationClass = 'observation';
-                    primaryRecommendation = 'Medical Management Recommended';
+                    primaryRecommendation = 'Medical management is recommended';
                 }
             }
             
             return `<div class="clinical-recommendation ${recommendationClass}">${primaryRecommendation}</div><div class="clinical-details">${text}</div>`;
         }
 
-        // Update progress bars with probabilities
+        // Update one column (core or full) of the combined results box
         function updateProgressBars(prefix, revascData, treatData) {
-            // Revascularisation bars
+            const set = (key, p) => {
+                document.getElementById(prefix + key).style.width = p + '%';
+                document.getElementById(prefix + key + 'Val').textContent = p.toFixed(0) + '%';
+            };
+            // bold the highest value within this model's column (first wins on ties)
+            const top = (keys, vals) => {
+                const m = Math.max(...vals);
+                let done = false;
+                keys.forEach((k, i) => {
+                    const on = !done && vals[i] === m;
+                    if (on) done = true;
+                    document.getElementById(prefix + k + 'Val').classList.toggle('prob-top', on);
+                });
+            };
             const revascYes = (revascData.Yes || 0) * 100;
             const revascNo = (revascData.No || 0) * 100;
-            
-            document.getElementById(prefix + 'RevascYes').style.width = revascYes + '%';
-            document.getElementById(prefix + 'RevascYesVal').textContent = revascYes.toFixed(0) + '%';
-            document.getElementById(prefix + 'RevascNo').style.width = revascNo + '%';
-            document.getElementById(prefix + 'RevascNoVal').textContent = revascNo.toFixed(0) + '%';
-            
-            // Highlight highest revascularisation probability
-            const revascYesRow = document.getElementById(prefix + 'RevascYes').closest('.prob-row');
-            const revascNoRow = document.getElementById(prefix + 'RevascNo').closest('.prob-row');
-            if (revascYes >= revascNo) {
-                revascYesRow.classList.add('prob-row-highlight');
-                revascNoRow.classList.remove('prob-row-highlight');
-            } else {
-                revascNoRow.classList.add('prob-row-highlight');
-                revascYesRow.classList.remove('prob-row-highlight');
-            }
-            
-            // Treatment bars
             const discharge = (treatData['No Intervention'] || 0) * 100;
             const medical = (treatData['Medical Management'] || 0) * 100;
             const invasive = (treatData['Invasive Management'] || 0) * 100;
-            
-            document.getElementById(prefix + 'TreatDischarge').style.width = discharge + '%';
-            document.getElementById(prefix + 'TreatDischargeVal').textContent = discharge.toFixed(0) + '%';
-            document.getElementById(prefix + 'TreatMedical').style.width = medical + '%';
-            document.getElementById(prefix + 'TreatMedicalVal').textContent = medical.toFixed(0) + '%';
-            document.getElementById(prefix + 'TreatInvasive').style.width = invasive + '%';
-            document.getElementById(prefix + 'TreatInvasiveVal').textContent = invasive.toFixed(0) + '%';
-            
-            // Highlight highest treatment probability
-            const treatRows = {
-                discharge: document.getElementById(prefix + 'TreatDischarge').closest('.prob-row'),
-                medical: document.getElementById(prefix + 'TreatMedical').closest('.prob-row'),
-                invasive: document.getElementById(prefix + 'TreatInvasive').closest('.prob-row')
-            };
-            
-            // Remove all highlights first
-            Object.values(treatRows).forEach(row => row.classList.remove('prob-row-highlight'));
-            
-            // Add highlight to highest
-            if (discharge >= medical && discharge >= invasive) {
-                treatRows.discharge.classList.add('prob-row-highlight');
-            } else if (medical >= discharge && medical >= invasive) {
-                treatRows.medical.classList.add('prob-row-highlight');
-            } else {
-                treatRows.invasive.classList.add('prob-row-highlight');
-            }
+            set('RevascYes', revascYes); set('RevascNo', revascNo);
+            set('TreatDischarge', discharge); set('TreatMedical', medical); set('TreatInvasive', invasive);
+            top(['RevascYes', 'RevascNo'], [revascYes, revascNo]);
+            top(['TreatDischarge', 'TreatMedical', 'TreatInvasive'], [discharge, medical, invasive]);
         }
 
-        // Captcha variables and functions
-        let captchaAnswer = null;
-        let captchaVerified = false;
+        // Human verification: Cloudflare Turnstile
+        // Site key: replace the Cloudflare TEST key (always passes) with the real key for the GitHub Pages domain before launch.
+        const TURNSTILE_SITEKEY = '1x00000000000000000000AA';
+        // Preview / local testing (not the public site): the Turnstile script cannot load, so allow a labelled bypass.
+        const IS_PUBLIC_SITE = location.hostname.endsWith('github.io');
+        let captchaVerified = false;   // true once unlocked + human-checked (per page load)
+        let humanOk = false;
         let pendingAction = null;
+        let turnstileWidgetId = null;
 
-        function generateCaptcha() {
-            const num1 = Math.floor(Math.random() * 10) + 1;
-            const num2 = Math.floor(Math.random() * 10) + 1;
-            const operators = ['-', '×'];
-            const op = operators[Math.floor(Math.random() * operators.length)];
-            
-            let answer;
-            switch(op) {
-                case '-': answer = num1 - num2; break;
-                case '×': answer = num1 * num2; break;
-            }
-            
-            captchaAnswer = answer;
-            document.getElementById('captchaQuestion').textContent = `${num1} ${op} ${num2} = ?`;
-            document.getElementById('captchaInput').value = '';
-            document.getElementById('captchaStatus').textContent = '';
-            document.getElementById('captchaStatus').className = 'captcha-status';
+        function setCaptchaStatus(text, cls) {
+            const st = document.getElementById('captchaStatus');
+            st.textContent = text;
+            st.className = 'captcha-status' + (cls ? ' ' + cls : '');
         }
 
         function showCaptcha(action) {
             pendingAction = action;
-            generateCaptcha();
+            setCaptchaStatus('');
             document.getElementById('captchaOverlay').classList.add('show');
-            document.getElementById('captchaInput').focus();
+            document.getElementById('accessPassword').focus();
+            if (window.turnstile) {
+                if (turnstileWidgetId === null) {
+                    turnstileWidgetId = turnstile.render('#turnstileWidget', {
+                        sitekey: TURNSTILE_SITEKEY,
+                        callback: () => { humanOk = true; setCaptchaStatus('Human verified', 'success'); },
+                        'error-callback': () => { humanOk = false; setCaptchaStatus('Verification failed, please try again.', 'error'); },
+                        'expired-callback': () => { humanOk = false; setCaptchaStatus('Verification expired, please try again.', 'error'); }
+                    });
+                }
+            } else if (IS_PUBLIC_SITE) {
+                setCaptchaStatus('Verification could not load. Please allow challenges.cloudflare.com and reload.', 'error');
+            } else {
+                humanOk = true;   // preview / local testing only
+                document.getElementById('turnstileWidget').innerHTML =
+                    '<div class="turnstile-preview">Cloudflare Turnstile widget appears here on the live site.<br>Not available in this preview.</div>';
+            }
         }
 
         function closeCaptcha() {
@@ -1408,33 +1540,24 @@
             pendingAction = null;
         }
 
-        function verifyCaptcha() {
-            const userAnswer = parseInt(document.getElementById('captchaInput').value);
-            const status = document.getElementById('captchaStatus');
-            
-            if (isNaN(userAnswer)) {
-                status.textContent = 'Please enter a number';
-                status.className = 'captcha-status error';
-                return;
-            }
-            
-            if (userAnswer === captchaAnswer) {
+        async function unlockAndRun() {
+            const pw = document.getElementById('accessPassword').value;
+            if (!humanOk) { setCaptchaStatus('Please complete the human check first.', 'error'); return; }
+            if (!pw) { setCaptchaStatus('Please enter the access password.', 'error'); return; }
+            const btn = document.getElementById('unlockBtn');
+            btn.disabled = true;
+            setCaptchaStatus('Unlocking model…');
+            try {
+                model = await SmartACS.Model.decrypt(await initModels(), pw);
                 captchaVerified = true;
-                status.textContent = 'Human verified!';
-                status.className = 'captcha-status success';
-                
-                setTimeout(function() {
-                    closeCaptcha();
-                    if (pendingAction === 'core') {
-                        executeCore();
-                    } else if (pendingAction === 'full') {
-                        executeFull();
-                    }
-                }, 500);
-            } else {
-                status.textContent = 'Human not verified!';
-                status.className = 'captcha-status error';
-                generateCaptcha();
+                const action = pendingAction;
+                closeCaptcha();
+                if (action === 'core') executeCore();
+                else if (action === 'full') executeFull();
+            } catch (e) {
+                setCaptchaStatus(e instanceof SmartACS.Model.WrongPassword ? 'Incorrect access password.' : 'Error: ' + e.message, 'error');
+            } finally {
+                btn.disabled = false;
             }
         }
 
@@ -1446,24 +1569,15 @@
             return true;
         }
 
-        // Feature lists
-        const CORE_FEATURES = [
-            "age_group", "sex", "ethnicity", "living_location", "smoking", 
-            "history_of_peripheral_vascular_disease", "history_of_ischaemic_heart_disease", 
-            "history_of_cerebrovascular_disease", "history_of_diabetes", 
-            "hyperlipidaemia", "systolic_blood_pressure", "heart_rate", "killip_classification"
-        ];
-        
-        const FULL_FEATURES = [
-            "first_troponin_level", "haemoglobin_level", 
-            "estimated_glomerular_filtration_rate", "lactate_level", "signs_of_ischemia_from_ecg"
-        ];
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('accessPassword').addEventListener('keydown', e => { if (e.key === 'Enter') unlockAndRun(); });
+        });
 
         // Toggle fields that use checkbox inputs
         const TOGGLE_FIELDS = [
-            'smoking', 'history_of_diabetes', 'history_of_ischaemic_heart_disease',
+            'smoking', 'htn', 'history_of_diabetes', 'history_of_ischaemic_heart_disease',
             'history_of_cerebrovascular_disease', 'history_of_peripheral_vascular_disease',
-            'hyperlipidaemia', 'signs_of_ischemia_from_ecg'
+            'hyperlipidaemia'
         ];
 
         // Update toggle label when checkbox changes
@@ -1486,64 +1600,46 @@
             });
         }
 
-        // Collect form data
-        function collectData(features) {
-            const data = {};
-            let complete = true;
-            features.forEach(feature => {
-                const element = document.getElementById(feature);
-                if (element) {
-                    // Handle checkbox/toggle inputs
-                    if (element.type === 'checkbox') {
-                        data[feature] = element.checked ? '1' : '0';
-                    } else {
-                        data[feature] = element.value;
-                        if (element.value === '' || element.value === null) {
-                            complete = false;
-                        }
-                    }
-                }
-            });
-            return { data, complete };
+        // "not measured" tick: grey out the slider, value is sent as missing
+        function toggleNotMeasured(id) {
+            const off = document.getElementById(id + '_nm').checked;
+            document.getElementById(id).closest('.slider-container').classList.toggle('disabled', off);
         }
 
-        // Prepare features for model input (matching app.py preprocessing)
-        function prepareFeatures(data, modelType) {
-            const features = [];
-            
-            // Core features
-            for (const feature of CORE_FEATURES) {
-                const value = data[feature] || '';
-                
-                if (feature === 'systolic_blood_pressure') {
-                    features.push(value ? parseFloat(value) / 100 : 0);
-                } else if (feature === 'heart_rate') {
-                    features.push(value ? parseFloat(value) / 100 : 0);
-                } else {
-                    features.push(value ? parseFloat(value) : 0);
-                }
-            }
-            
-            // Full features (additional)
+        // Read a slider's number box; null when "not measured" is ticked
+        function readValue(id) {
+            const nm = document.getElementById(id + '_nm');
+            if (nm && nm.checked) return { value: null, ok: true };
+            const el = document.getElementById(id + '_value');
+            const v = el.value === '' ? NaN : parseFloat(el.value);
+            const ok = !isNaN(v) && v >= parseFloat(el.min) && v <= parseFloat(el.max);
+            return { value: v, ok };
+        }
+
+        // Collect the form in the model's terms (see SmartACS.buildFeatures)
+        function collectForm(modelType) {
+            const chk = id => document.getElementById(id).checked ? 1 : 0;
+            const form = {
+                age_band: document.getElementById('age_group').value,
+                sex: document.getElementById('sex').value,
+                ethnicity: document.getElementById('ethnicity').value,
+                smoking: chk('smoking'), htn: chk('htn'), hyperlip: chk('hyperlipidaemia'),
+                dm_hx: chk('history_of_diabetes'), ihd_hx: chk('history_of_ischaemic_heart_disease'),
+                cva_hx: chk('history_of_cerebrovascular_disease'), pvd_hx: chk('history_of_peripheral_vascular_disease')
+            };
+            const fields = { sbp: 'systolic_blood_pressure', hr: 'heart_rate' };
             if (modelType === 'full') {
-                for (const feature of FULL_FEATURES) {
-                    const value = data[feature] || '';
-                    
-                    if (feature === 'first_troponin_level') {
-                        features.push(value ? parseFloat(value) : 0);
-                    } else if (feature === 'haemoglobin_level') {
-                        features.push(value ? parseFloat(value) / 100 : 0);
-                    } else if (feature === 'estimated_glomerular_filtration_rate') {
-                        features.push(value ? parseFloat(value) / 100 : 0);
-                    } else if (feature === 'lactate_level') {
-                        features.push(value ? parseFloat(value) : 0);
-                    } else {
-                        features.push(value ? parseFloat(value) : 0);
-                    }
-                }
+                Object.assign(fields, { trop1: 'first_troponin_level', hb: 'haemoglobin_level',
+                    egfr: 'estimated_glomerular_filtration_rate', lac: 'lactate_level' });
+                form.ecg_ischaemic = document.getElementById('signs_of_ischemia_from_ecg').value;
             }
-            
-            return features;
+            let complete = form.age_band !== '' && form.sex !== '' && form.ethnicity !== '';
+            for (const [k, id] of Object.entries(fields)) {
+                const r = readValue(id);
+                form[k] = r.value;
+                if (!r.ok) complete = false;
+            }
+            return { form, complete };
         }
 
         // Update slider value display and track fill (slider -> input)
@@ -1606,184 +1702,63 @@
             executeCore();
         }
 
-        // Execute Core Model inference (client-side)
-        async function executeCore() {
-            const { data, complete } = collectData(CORE_FEATURES);
-            
-            if (!complete) {
-                alert('Please fill in all Core Variables before running the Core Model.');
-                return;
-            }
-
-            const corePlaceholder = document.getElementById('corePlaceholder');
-            const coreResultsBars = document.getElementById('coreResultsBars');
-            const clinicalBox = document.getElementById('clinicalBox');
-            
-            corePlaceholder.textContent = 'Loading model...';
-            clinicalBox.innerHTML = '<p class="placeholder">Processing...</p>';
-
-            try {
-                showLoading('Loading Core Model...');
-                
-                // Prepare features
-                const features = prepareFeatures(data, 'core');
-                
-                // Load models and run inference
-                const [revasModel, treatmentModel] = await Promise.all([
-                    modelManager.getModel('core', 'revas'),
-                    modelManager.getModel('core', 'treatment')
-                ]);
-                
-                hideLoading();
-                
-                const revasResult = revasModel.predict(features);
-                const treatmentResult = treatmentModel.predict(features);
-                
-                // Format results
-                const revascularization = {
-                    'No': revasResult.probabilities[0],
-                    'Yes': revasResult.probabilities[1]
-                };
-                
-                const treatment = {
-                    'No Intervention': treatmentResult.probabilities[0],
-                    'Medical Management': treatmentResult.probabilities[1],
-                    'Invasive Management': treatmentResult.probabilities[2]
-                };
-                
-                // Generate clinical text
-                const revasPred = revasResult.prediction;
-                const treatPred = treatmentResult.prediction;
-                
-                let clinicalText = "Based on the AI analysis:\n\n";
-                
-                if (revasPred === 1) {
-                    clinicalText += `• Patient may benefit from revascularisation (${(revascularization['Yes'] * 100).toFixed(1)}% probability)\n\n`;
-                } else {
-                    clinicalText += `• Revascularisation may not be indicated (${(revascularization['No'] * 100).toFixed(1)}% probability)\n\n`;
-                }
-                
-                if (treatPred === 0) {
-                    clinicalText += `• No intervention recommended (${(treatment['No Intervention'] * 100).toFixed(1)}% probability)\n\n`;
-                } else if (treatPred === 1) {
-                    clinicalText += `• Medical management recommended (${(treatment['Medical Management'] * 100).toFixed(1)}% probability)\n\n`;
-                } else {
-                    clinicalText += `• Invasive management recommended (${(treatment['Invasive Management'] * 100).toFixed(1)}% probability)\n\n`;
-                }
-                
-                clinicalText += "⚠️ Research use only. Clinical decisions must not be based on this tool.";
-                
-                // Update UI
-                corePlaceholder.style.display = 'none';
-                coreResultsBars.style.display = 'block';
-                updateProgressBars('core', revascularization, treatment);
-                document.getElementById('coreResultsBox').classList.add('active');
-                clinicalBox.classList.add('active');
-                clinicalBox.innerHTML = formatClinicalRecommendation(clinicalText, treatment);
-                
-            } catch (error) {
-                hideLoading();
-                console.error('Error:', error);
-                corePlaceholder.textContent = 'Error: ' + error.message;
-                corePlaceholder.style.color = 'red';
-                clinicalBox.innerHTML = '<p style="color: red;">Error processing request: ' + error.message + '</p>';
-            }
-        }
-
         // Run Full Model
         function runFull() {
             if (!checkCaptcha('full')) return;
             executeFull();
         }
 
-        // Execute Full Model inference (client-side)
-        async function executeFull() {
-            const coreData = collectData(CORE_FEATURES);
-            const fullData = collectData(FULL_FEATURES);
-            
-            if (!coreData.complete) {
-                alert('Please fill in all Core Variables before running the Full Model.');
-                return;
-            }
-            
-            if (!fullData.complete) {
-                alert('Please fill in all Add-on Variables before running the Full Model.');
+        function executeCore() { return executeModel('core'); }
+        function executeFull() { return executeModel('full'); }
+
+        // Execute model inference (client-side); same display as the previous version
+        async function executeModel(type) {
+            const { form, complete } = collectForm(type);
+            if (!complete) {
+                alert(type === 'core'
+                    ? 'Please fill in all Core Variables (within range) before running the Core Model.'
+                    : 'Please fill in all Core and Add-on Variables (within range, or tick "not measured") before running the Full Model.');
                 return;
             }
 
-            const allData = { ...coreData.data, ...fullData.data };
-            
-            const fullPlaceholder = document.getElementById('fullPlaceholder');
-            const fullResultsBars = document.getElementById('fullResultsBars');
+            const placeholder = document.getElementById('resultsPlaceholder');
+            const bars = document.getElementById('resultsBars');
             const clinicalBox = document.getElementById('clinicalBox');
-            
-            fullPlaceholder.textContent = 'Loading model...';
+            if (bars.style.display === 'none') placeholder.textContent = 'Loading model...';
             clinicalBox.innerHTML = '<p class="placeholder">Processing...</p>';
 
             try {
-                showLoading('Loading Full Model...');
-                
-                // Prepare features
-                const features = prepareFeatures(allData, 'full');
-                
-                // Load models and run inference
-                const [revasModel, treatmentModel] = await Promise.all([
-                    modelManager.getModel('full', 'revas'),
-                    modelManager.getModel('full', 'treatment')
-                ]);
-                
+                if (!model) { captchaVerified = false; showCaptcha(type); return; }
                 hideLoading();
-                
-                const revasResult = revasModel.predict(features);
-                const treatmentResult = treatmentModel.predict(features);
-                
-                // Format results
-                const revascularization = {
-                    'No': revasResult.probabilities[0],
-                    'Yes': revasResult.probabilities[1]
-                };
-                
+
+                const r = model.predict(form, type);
+                const revascularization = { 'No': 1 - r.revasc, 'Yes': r.revasc };
                 const treatment = {
-                    'No Intervention': treatmentResult.probabilities[0],
-                    'Medical Management': treatmentResult.probabilities[1],
-                    'Invasive Management': treatmentResult.probabilities[2]
+                    'No Intervention': r.mgmt.nil,
+                    'Medical Management': r.mgmt.medical,
+                    'Invasive Management': r.mgmt.invasive
                 };
-                
-                // Generate clinical text
-                const revasPred = revasResult.prediction;
-                const treatPred = treatmentResult.prediction;
-                
-                let clinicalText = "Based on the AI analysis:\n\n";
-                
-                if (revasPred === 1) {
-                    clinicalText += `• Patient may benefit from revascularisation (${(revascularization['Yes'] * 100).toFixed(1)}% probability)\n\n`;
-                } else {
-                    clinicalText += `• Revascularisation may not be indicated (${(revascularization['No'] * 100).toFixed(1)}% probability)\n\n`;
-                }
-                
-                if (treatPred === 0) {
-                    clinicalText += `• No intervention recommended (${(treatment['No Intervention'] * 100).toFixed(1)}% probability)\n\n`;
-                } else if (treatPred === 1) {
-                    clinicalText += `• Medical management recommended (${(treatment['Medical Management'] * 100).toFixed(1)}% probability)\n\n`;
-                } else {
-                    clinicalText += `• Invasive management recommended (${(treatment['Invasive Management'] * 100).toFixed(1)}% probability)\n\n`;
-                }
-                
+
+                let clinicalText = `Based on the ${type === 'core' ? 'Core' : 'Full'} Model:\n\n`;
+                clinicalText += r.revascRuleOut
+                    ? `• Low risk of revascularisation: ${(r.revasc * 100).toFixed(1)}%, below the rule-out threshold (${(r.revascThreshold * 100).toFixed(2)}%)\n\n`
+                    : `• Not low risk of revascularisation: ${(r.revasc * 100).toFixed(1)}%, at or above the rule-out threshold (${(r.revascThreshold * 100).toFixed(2)}%)\n\n`;
+                clinicalText += r.nilLabel
+                    ? `• Likely nil management: P(nil) ${(r.mgmt.nil * 100).toFixed(1)}% > ${(r.nilThreshold * 100).toFixed(1)}%\n\n`
+                    : `• Not labelled nil management: P(nil) ${(r.mgmt.nil * 100).toFixed(1)}% ≤ ${(r.nilThreshold * 100).toFixed(1)}%\n\n`;
                 clinicalText += "⚠️ Research use only. Clinical decisions must not be based on this tool.";
-                
-                // Update UI
-                fullPlaceholder.style.display = 'none';
-                fullResultsBars.style.display = 'block';
-                updateProgressBars('full', revascularization, treatment);
-                document.getElementById('fullResultsBox').classList.add('active');
+
+                placeholder.style.display = 'none';
+                bars.style.display = 'block';
+                updateProgressBars(type, revascularization, treatment);
+                document.getElementById('modelResultsBox').classList.add('active');
                 clinicalBox.classList.add('active');
                 clinicalBox.innerHTML = formatClinicalRecommendation(clinicalText, treatment);
-                
             } catch (error) {
                 hideLoading();
                 console.error('Error:', error);
-                fullPlaceholder.textContent = 'Error: ' + error.message;
-                fullPlaceholder.style.color = 'red';
+                placeholder.textContent = 'Error: ' + error.message;
+                placeholder.style.color = 'red';
                 clinicalBox.innerHTML = '<p style="color: red;">Error processing request: ' + error.message + '</p>';
             }
         }
