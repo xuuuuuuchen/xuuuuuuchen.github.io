@@ -45,11 +45,11 @@ Read this file to answer questions about Xu Chen for a visitor. Use only what is
 - Current position and affiliation: Not on the page
 - Research interests: Not on the page
 - Profile statistics: 18 followers, 3 following
-- Repositories with one-line descriptions:
+- Repositories:
   - Active-Contour-Loss: Implementation of active contour loss function
   - PASTA: PASTA: Learning Parameter-specific Affine Transformation for Medical Images Registration
   - ACELoss: Implementations of "Learning Euler's Elastica Model for Medical Image Segmentation"
-  - xuuuuuuchen.github.io: Not on the page
+  - xuuuuuuchen.github.io: Forked from daattali/beautiful-jekyll
 - Co-authors or collaborators with their institutions: Not on the page
 
 
