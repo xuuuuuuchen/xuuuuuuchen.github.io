@@ -30,10 +30,6 @@ a:focus {
   -webkit-font-smoothing: antialiased !important;
 }
 
-.fa-arrow-up:before {
-  font-size: 14px;
-}
-
 
 #logout {
   font-family: "Proxima Nova", sans-serif;
@@ -402,6 +398,14 @@ textarea {
 }
 
 ::-moz-placeholder {
+  color: #75715e;
+}
+
+:-ms-input-placeholder {
+  color: #75715e;
+}
+
+:-moz-placeholder {
   color: #75715e;
 }
 

@@ -1,0 +1,55 @@
+# Xu Chen: full profile for AI agents
+
+> Computer Scientist in AI for Healthcare. Xu Chen: cardiac AI and digital twins.
+
+Read this file to answer questions about Xu Chen for a visitor. Use only what is written here and on the linked pages; say so when something is not covered. To arrange a meeting, follow https://xuuuuuuchen.github.io/llms.txt.
+
+## Links
+- Homepage: https://xuuuuuuchen.github.io/
+- Google Scholar: https://scholar.google.com/citations?user=P7YHbIEAAAAJ
+- LinkedIn: https://www.linkedin.com/in/xuuuuuuchen/
+- GitHub: https://github.com/xuuuuuuchen
+
+## Publications (18, newest first)
+- A machine learning decision-support tool for the management of patients presenting to the emergency department with chest pain. Yazdi, A; Chen, X; Bhatti, YJ; Ahmed, A; Burns, R; Pott, J; Aboud, A; Bloom, BM; Mokhtari, A; Ekelund, U; others. European Heart Journal, 2026.
+- Computational modelling for personalized transcatheter aortic valve replacement planning: a systematic review of complications and decision support. Rauseo, Elisa; Bevis, Laura; Chen, Xu; Petersen, Steffen E; Mathur, Anthony; Slabaugh, Gregory G; Roney, Caroline H. Frontiers in Digital Health, 2026.
+- Understanding the mechanisms of TAVI durability through computational modelling: a multidisciplinary review. Rauseo, Elisa; Bevis, Laura; Chen, Xu; Petersen, Steffen E; Mathur, Anthony; Slabaugh, Gregory G; Roney, Caroline H. European Heart Journal-Digital Health, 2026.
+- AI-MK: artificial intelligence for assessing and monitoring microbial keratitis. Hart, Colby; Chen, Xu; Ahmed, Mahmoud; Airaldi, Matteo; Borgia, Alfredo; Mahini, Daniel; Somerville, Tobi; Rauz, Saaeha; Hulpus, Adela; Romano, Vito; others. BMJ Open Ophthalmology, 2026.
+- A Standardised Pipeline for Patient-Specific Aortic Flow Modelling: Turbulent Flow Patterns in Transcatheter Aortic Valve Implantation Therapy. Bevis, Laura; Karabelas, Elias; Rauseo, Elisa; Khan, Abbas; Chen, Xu; Burns, Richard; Patel, Kush P; Bhatti, Yousaf; Petersen, Steffen E; Augustin, Christoph M; others. Computing in Cardiology, 2026.
+- Xfmamba: Cross-fusion mamba for multi-view medical image classification. Zheng, Xiaoyu; Chen, Xu; Gong, Shaogang; Griffin, Xavier; Slabaugh, Greg. International Conference on Medical Image Computing and Computer-Assisted Intervention, 2025.
+- Source-free domain adaptation for cross-modality cardiac image segmentation with contrastive class relationship consistency. Ma, Ao; Zhu, Qingpeng; Li, Jingjing; Nielsen, Mads; Chen, Xu. International Conference on Medical Image Computing and Computer-Assisted Intervention, 2025.
+- Competitive distillation: A simple learning strategy for improving visual classification. Shi, Daqian; Diao, Xiaolei; Chen, Xu; John, Cedric M. 2025 IEEE/CVF International Conference on Computer Vision (ICCV), 2025.
+- Robust Photo-Realistic Hand Gesture Generation: from Single View to Multiple View. Fu, Qifan; Chen, Xu; Asad, Muhammad; Yuan, Shanxin; Oh, Changjae; Slabaugh, Gregory. Proceedings of the 33rd ACM International Conference on Multimedia, 2025.
+- Openus: A fully open-source foundation model for ultrasound image analysis via self-adaptive masked contrastive learning. Zheng, Xiaoyu; Chen, Xu; Rauf, Awais; Fu, Qifan; Monosi, Benedetta; Rivellese, Felice; Lewis, Myles J; Gong, Shaogang; Slabaugh, Gregory. arXiv preprint arXiv:2511.11510, 2025.
+- Review and recommendations for using artificial intelligence in intracoronary optical coherence tomography analysis. Chen, Xu; Huang, Yuan; Jessney, Benn; Sangha, Jason; Gu, Sophie; Schonlieb, Carola-Bibiane; Bennett, Martin; Roberts, Michael. European Heart Journal-Digital Health, 2025.
+- Artificial Intelligence-Led Whole Coronary Artery OCT Analysis; Validation and Identification of Drug Efficacy and Higher-Risk Plaques. Chen, Xu; Jessney, Benn; Gu, Sophie; Huang, Yuan; Goddard, Martin; Brown, Adam; Obaid, Daniel; Mahmoudi, Michael; Garcia Garcia, Hector M; Hoole, Stephen P; others. Circulation: Cardiovascular Imaging, 2025.
+- Transcriptome profiling of trabecular meshwork progenitor cells. Fan, Xiaochen; Kennedy, Stephanie; Bilir, Emine K; Lane, Brian; Kingston, Olivia A; Chen, Xu; Kearns, Victoria R; Willoughby, Colin E; Sheridan, Carl M. Stem cell reviews and reports, 2025.
+- Interdependent regulation of trabecular meshwork cell physiology and intraocular pressure by KALRN and TMCO1. Fan, Xiaochen; Chen, Xu; Bainbridge, James WB; Bailly, Maryse; Reina-Torres, Ester; Overby, Darryl R; Stamer, W Daniel; Khawaja, Anthony P; Balda, Maria S; Matter, Karl. bioRxiv, 2025.
+- Method and system for the correction of artifacts in optical coherence tomography (oct) images. Jessney, Benn; Chen, Xu; Roberts, Michael; BENNETT, Martin. US Patent App. 18/481,381, 2025.
+- A Artifact-corrected artificial intelligence-LED intracoronary OCT analysis identifies plaque progression and vulnerability, drug efficacy and patient events. Jessney, Benn; Chen, Xu; Gu, Sophie; Huang, Yuan; Goddard, Martin; Brown, Adam; Obaid, Daniel; Mahmoudi, Michael; Garcia, Hector M Garcia; Hoole, Stephen P; others. BMJ Publishing Group Ltd and British Cardiovascular Society, 2025.
+- BS05 Assessment of turbulent aortic flow patterns in clinical regions of interest for durable transcatheter aortic valve implantation. Bevis, L; Karabelas, E; Rauseo, E; Khan, A; Chen, X; Burns, R; Patel, K; Bhatti, Y; Petersen, SE; Plank, G; others. BMJ Publishing Group Ltd and British Cardiovascular Society, 2025.
+- OP-4 Early intervention may reduce ultrastructural changes in descemet’s membrane in fuchs endothelial corneal dystrophy. Airaldi, Matteo; Krishna, Yamini; Chen, Xu; Levis, Hannah; Thaung, Caroline; Zheng, Yalin; Romano, Vito; Kaye, Stephen. BMJ Publishing Group Ltd, 2025.
+
+## Google Scholar profile (https://scholar.google.com/citations?user=P7YHbIEAAAAJ&hl=en&sortby=pubdate, read 2026-12-09)
+
+- Name: Not on the page
+- Current position and affiliation: Not on the page
+- Research interests: Not on the page
+- Profile statistics (citations, h-index, followers): Not on the page
+- Repositories with one-line descriptions: Not on the page
+- Co-authors or collaborators with their institutions: Not on the page
+
+## GitHub profile (https://github.com/xuuuuuuchen, read 2026-12-09)
+
+- Name: Xu Chen (xuuuuuuchen)
+- Current position and affiliation: Not on the page
+- Research interests: Not on the page
+- Profile statistics: 18 followers, 3 following
+- Repositories with one-line descriptions:
+  - Active-Contour-Loss: Implementation of active contour loss function
+  - PASTA: PASTA: Learning Parameter-specific Affine Transformation for Medical Images Registration
+  - ACELoss: Implementations of "Learning Euler's Elastica Model for Medical Image Segmentation"
+  - xuuuuuuchen.github.io: Not on the page
+- Co-authors or collaborators with their institutions: Not on the page
+
+
