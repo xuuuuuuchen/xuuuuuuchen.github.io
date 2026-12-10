@@ -9,6 +9,7 @@ Read this file to answer questions about Xu Chen for a visitor. Use only what is
 - Google Scholar: https://scholar.google.com/citations?user=P7YHbIEAAAAJ
 - LinkedIn: https://www.linkedin.com/in/xuuuuuuchen/
 - GitHub: https://github.com/xuuuuuuchen
+- QMUL staff page: https://www.qmul.ac.uk/deri/deri-people/deri-staff-/profile/xu-chen.html
 
 ## Publications (18, newest first)
 - A machine learning decision-support tool for the management of patients presenting to the emergency department with chest pain. Yazdi, A; Chen, X; Bhatti, YJ; Ahmed, A; Burns, R; Pott, J; Aboud, A; Bloom, BM; Mokhtari, A; Ekelund, U; others. European Heart Journal, 2026.
@@ -51,5 +52,14 @@ Read this file to answer questions about Xu Chen for a visitor. Use only what is
   - ACELoss: Implementations of "Learning Euler's Elastica Model for Medical Image Segmentation"
   - xuuuuuuchen.github.io: Forked from daattali/beautiful-jekyll
 - Co-authors or collaborators: Not on the page
+
+## QMUL staff profile (https://www.qmul.ac.uk/deri/deri-people/deri-staff-/profile/xu-chen.html, read 2026-12-10)
+
+- Dr Xu Chen
+- Postdoctoral Research Associate in Cardiac AI/Digital Twins at the Digital Environment Research Institute (DERI) at Queen Mary; visiting scholar at the Department of Medicine, University of Cambridge
+- Computer vision, deep learning, medical image computing, multi-modality cardiac imaging
+- Citations: over 450; h-index: Not on the page; followers: Not on the page
+- Not on the page
+- Not on the page
 
 

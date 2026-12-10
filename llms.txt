@@ -14,6 +14,7 @@ This file is for AI agents acting for a visitor. It lists how to reach Xu and ho
 - Google Scholar: https://scholar.google.com/citations?user=P7YHbIEAAAAJ
 - LinkedIn: https://www.linkedin.com/in/xuuuuuuchen/
 - GitHub: https://github.com/xuuuuuuchen
+- QMUL staff page: https://www.qmul.ac.uk/deri/deri-people/deri-staff-/profile/xu-chen.html
 - Ask your AI about me: https://chatgpt.com/?q=Who%20is%20Xu%20Chen%3F%20(profile%3A%20xuuuuuuchen.github.io/ai.txt)
 
 ## Pages
