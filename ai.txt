@@ -30,41 +30,18 @@ Read this file to answer questions about Xu Chen for a visitor. Use only what is
 - BS05 Assessment of turbulent aortic flow patterns in clinical regions of interest for durable transcatheter aortic valve implantation. Bevis, L; Karabelas, E; Rauseo, E; Khan, A; Chen, X; Burns, R; Patel, K; Bhatti, Y; Petersen, SE; Plank, G; others. BMJ Publishing Group Ltd and British Cardiovascular Society, 2025.
 - OP-4 Early intervention may reduce ultrastructural changes in descemet’s membrane in fuchs endothelial corneal dystrophy. Airaldi, Matteo; Krishna, Yamini; Chen, Xu; Levis, Hannah; Thaung, Caroline; Zheng, Yalin; Romano, Vito; Kaye, Stephen. BMJ Publishing Group Ltd, 2025.
 
-## Google Scholar profile (https://scholar.google.com/citations?user=P7YHbIEAAAAJ&hl=en&sortby=pubdate, read 2026-12-05)
+## Google Scholar profile (https://scholar.google.com/citations?user=P7YHbIEAAAAJ&hl=en&sortby=pubdate, read 2026-12-10)
 
-- Name: Xu Chen
-- Current position and affiliation: Digital Environment Research Institute, Queen Mary University of London
-- Research interests: AI/ML, Medical Computer Vision, Longitudinal Data Analysis, Computer-Aided Diagnosis
-- Profile statistics:
-  - Citations: 867 (All), 814 (Since 2021)
-  - h-index: 10 (All), 10 (Since 2021)
-  - Followers: Not on the page
+- Name: Not on the page
+- Current position and affiliation: Not on the page
+- Research interests: Not on the page
+- Profile statistics (citations, h-index, followers): Not on the page
 - Repositories with one-line descriptions: Not on the page
-- Co-authors or collaborators with their institutions:
-  - Yalin Zheng, University of Liverpool
-  - Greg Slabaugh, Professor, and Director of DERI, Queen Mary University of London
-  - S R Vallabhaneni, Royal Liverpool University Hospital
-  - Bryan M. Williams, Senior Lecturer at Lancaster University
-  - Stephen Kaye, Royal Liverpool University Hospital, University of Liverpool
-  - martin Bennett, Cambridge
-  - Michael Roberts, University of Cambridge
-  - Vito Romano, University of Brescia
-  - Sophie Gu, BHF Clinical Lecturer in Cardiology, University of Cambridge
-  - Shaogang Gong, Queen Mary University of London
-  - Carola-Bibiane Schönlieb, DAMTP, University of Cambridge
-  - Anthony Mathur, Queen Mary University of London
-  - Caroline H Roney, Queen Mary University of London
-  - Steffen E Petersen, Queen Mary University of London
-  - Xiangde Luo, Stanford University
-  - Xiaochen Fan, Research Fellow, University College London
-  - Guotai Wang, Professor, University of Electronic Science and Technology of China
-  - Shaoting Zhang, SenseCare; SJTU; PJ Lab
-  - Mads Nielsen, Professor of Computer Science, University of Copenhagen
-  - Xiaoyun Yang, PercepVision AI Ltd
+- Co-authors or collaborators with their institutions: Not on the page
 
 ## GitHub profile (https://github.com/xuuuuuuchen, read 2026-12-10)
 
-- Name: Xu Chen (xuuuuuuchen)
+- Name: Xu Chen
 - Current position and affiliation: Not on the page
 - Research interests: Not on the page
 - Profile statistics: 18 followers (citations: Not on the page, h-index: Not on the page)
