@@ -1,0 +1,172 @@
+        /* One scale per semantic level. Kept after layout rules to prevent local drift. */
+        :root {
+            --font-ui: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --type-title: 24px;
+            --type-section: 16px;
+            --type-subheading: 14px;
+            --type-body: 12px;
+            --type-label: 12px;
+            --type-value: var(--type-body);
+            --type-control-weight: 600;
+            --control-height: 34px;
+            --type-caption: 11px;
+            --type-icon: 18px;
+        }
+        body { font-family: var(--font-ui); font-size: var(--type-body); }
+        button, input, select, textarea, output { font-family: inherit; }
+        #predictionForm h2, #niceGuidanceModal h2 { font-size: var(--type-section); font-weight: 700; line-height: 1.3; }
+        #predictionForm h3, #predictionForm h4, #predictionForm legend { font-size: var(--type-subheading); font-weight: 700; line-height: 1.35; }
+        #predictionForm :is(.patient-select, .visit-select strong, .comparison-plan-summary > strong, .suggested-card h5, .medicine-dose-card-head strong, .selected-medicine-chip, .medicine-suggestion strong, .decision-card strong) {
+            font-size: var(--type-body); font-weight: 700; line-height: 1.4;
+        }
+        #predictionForm :is(.field > label, .basic-control > label, .basic-control > span:first-child, .visit-dose-title label, .settings-switch > span:first-child, .event-editor-head strong) {
+            font-size: var(--type-label); font-weight: 700; line-height: 1.35;
+        }
+        #predictionForm :is(.slider-reading, .basic-control select, input[type="date"], .range-value) {
+            font-size: var(--type-value); line-height: 1.3; font-variant-numeric: tabular-nums;
+        }
+        #predictionForm :is(.plan-name, .medicine-search-input, .history-selector summary, .history-option, .medicine-dropdown > summary, .visit-dose-title strong, .toggle-choice, .toggle-state, .medication-picker > summary) {
+            font-size: var(--type-body); font-weight: var(--type-control-weight); line-height: 1.4;
+        }
+        #predictionForm :is(.hint, .plan-summary, .comparison-plan-summary > span, .suggested-metrics, .search-status, .medicine-search-hint, .medicine-selection-empty, .medicine-search-message, .selected-medicine-chip small, .strength-scale, .visit-interval-note, .event-visit-context, .doseguard-capacity, .locked-label, .visit-sequence, .medicine-dropdown > summary span, .visit-select > span:not(.visit-sequence), .legend) {
+            font-size: var(--type-caption); line-height: 1.45;
+        }
+        #predictionForm :is(.nice-prompt, .clinical-caution, .empty-plan-note, .error-box, .plan-preview-note) { font-size: var(--type-body); line-height: 1.45; }
+        #predictionForm button:not(.visit-icon):not(.slider-step):not(.clear-medicine-search):not(.patient-select):not(.visit-select):not(.selected-medicine-chip button),
+        .safety button, #niceGuidanceModal button, #niceGuidanceModal a { font-size: var(--type-body); line-height: 1.4; font-weight: 600; }
+        #predictionForm :is(.visit-icon, .slider-step, .clear-medicine-search, .selected-medicine-chip button) { font-size: var(--type-icon); line-height: 1; }
+        #predictionForm :is(#visitHistoryChart, #forecastChart) text { font-size: var(--type-caption); }
+        #predictionForm .medicine-dose-card .strength-scale { margin-left: 34px; margin-right: 34px; }
+
+/* Shared roles for the access page, header and newer visit controls. */
+.gate h1, .topbar h1 { font-size: var(--type-title); font-weight: 700; line-height: 1.25; }
+.topbar .subtitle, .session-controls, #logoutButton { font-size: var(--type-body); line-height: 1.45; }
+#logoutButton { font-weight: 600; }
+.gate p, .gate #status, .gate button { font-size: var(--type-body); line-height: 1.45; }
+.gate label { font-size: var(--type-label); font-weight: 700; line-height: 1.35; }
+.gate label.password-visibility { font-size: var(--type-body); font-weight: 400; }
+.gate input:not([type="checkbox"]) { font-size: var(--type-value); font-weight: var(--type-control-weight); line-height: 1.3; }
+.gate button { font-weight: 600; }
+.gate small, #sessionSaveStatus { font-size: var(--type-caption); font-weight: 400; line-height: 1.45; }
+#predictionForm .slider-reading { font-weight: var(--type-control-weight); }
+#predictionForm .visit-month-heading label { font-size: var(--type-label); font-weight: 700; line-height: 1.35; }
+#predictionForm .visit-month-heading output { font-size: var(--type-value); font-weight: var(--type-control-weight); line-height: 1.3; font-variant-numeric: tabular-nums; }
+#predictionForm .visit-month-scale { font-size: var(--type-caption); font-weight: 400; line-height: 1.45; }
+#predictionForm .recorded-visits table { font-size: var(--type-body); line-height: 1.45; font-variant-numeric: tabular-nums; }
+#predictionForm .recorded-visits thead th { font-size: var(--type-label); font-weight: 700; }
+#predictionForm .recorded-visits tbody th { font-weight: 400; }
+
+.safety, #niceGuidanceModal p { font-size: var(--type-body); line-height: 1.45; }
+#predictionForm :is(.slider-reading, .basic-control select, input[type="date"], .range-value) { font-weight: var(--type-control-weight); }
+
+#predictionForm :is(.hint, .plan-summary, .comparison-plan-summary > span, .medicine-search-hint, .strength-scale, .visit-interval-note, .event-visit-context, .search-status) { font-weight: 400; }
+
+/* Shared control contrast and states, including the access page. */
+:root {
+    --control-border: #7a838d;
+    --control-disabled-fill: #e9edf0;
+    --control-disabled-ink: #53606b;
+    --control-disabled-border: #87929d;
+}
+strong, b { font-weight: 700; }
+body :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), select, textarea),
+#predictionForm :is(.medication-picker, .history-selector) > summary {
+    border-color: var(--control-border);
+    border-style: solid;
+    border-width: 1px;
+}
+body :is(input:not([type="range"]), select, textarea):focus-visible {
+    border-color: var(--action-blue, #1261a0);
+    outline: 3px solid var(--action-blue, #1261a0);
+    outline-offset: 2px;
+}
+#predictionForm button:disabled,
+#predictionForm fieldset:disabled button,
+#predictionForm :is(input, select, textarea):disabled,
+.gate button:disabled,
+.gate input:disabled {
+    color: var(--control-disabled-ink);
+    background: var(--control-disabled-fill);
+    border-color: var(--control-disabled-border);
+    opacity: 1;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* One text role for editable values, choices and selected dropdown values. */
+#predictionForm .medicine-dropdown > summary span {
+    font-size: var(--type-body);
+    font-weight: var(--type-control-weight);
+}
+#predictionForm :is(input.slider-reading, select.patient-clinical-value, input[type="date"], .history-selector > summary, .plan-name, .medicine-search-input) {
+    height: var(--control-height);
+    min-height: var(--control-height);
+    padding-top: 5px;
+    padding-bottom: 5px;
+    line-height: 1.4;
+}
+#predictionForm :is(.secondary, .core-action, .visit-editor-done) {
+    min-height: var(--control-height);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+#predictionForm :is(.plan-rail-actions, .visit-card-actions, .patient-entry-actions, .visit-editor-footer) { align-items: center; }
+#predictionForm .panel-head > .plan-rail-actions { margin-top: 0; }
+#predictionForm .panel-head .visit-icon { width: var(--control-height); height: var(--control-height); }
+#basicPanel .toggle-choice-left { width: 40px; min-width: 40px; flex: 0 0 40px; text-align: right; }
+#basicPanel .toggle-choice-right { width: 48px; min-width: 48px; flex: 0 0 48px; }
+#basicPanel .toggle-track { flex: 0 0 48px; }
+#basicPanel .history-selector > summary::after { top: 50%; transform: translateY(-50%); line-height: 1; }
+#basicPanel .basic-control > label, #basicPanel .basic-control > span:first-child { white-space: nowrap; }
+#basicPanel .medical-history-control:has(details[open]) > .history-selector { margin-top: 2px; }
+
+/* Align the three workspace headings and their add actions on the same row. */
+#predictionForm > :is(#centrePanel, #plansPanel) > .panel-head { height: 54px; min-height: 54px; padding: 10px 14px; }
+#visitsPanel .visit-timeline-head { min-height: 34px; margin-bottom: 10px; }
+#visitsPanel .visit-timeline-head .visit-icon { width: var(--control-height); height: var(--control-height); }
+#visitEditor .visit-editor-toolbar { padding-top: 17px; padding-bottom: 11px; }
+
+/* Editor entry/exit cues preserve the existing panel geometry. */
+.basic-editor-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.basic-editor-heading h2 { white-space: nowrap; }
+#basicEditStatus { margin: 0; white-space: nowrap; }
+#planEditorPanel .visit-editor-head { position: sticky; top: 0; z-index: 4; background: var(--paper); }
+#visitEditor input[aria-invalid="true"] { border-color: var(--red); }
+
+/* A generous hit area and stable 20px handle; values still use the original step. */
+#predictionForm input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 28px;
+    min-height: 28px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: grab;
+    touch-action: pan-y;
+}
+#predictionForm input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 4px;
+    background: linear-gradient(to right, var(--blood) 0%, var(--blood) var(--slider-fill, 0%), var(--line) var(--slider-fill, 0%), var(--line) 100%);
+}
+#predictionForm input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blood);
+}
+#predictionForm input[type="range"]::-moz-range-track { height: 6px; border-radius: 4px; background: var(--line); }
+#predictionForm input[type="range"]::-moz-range-progress { height: 6px; border-radius: 4px; background: var(--blood); }
+#predictionForm input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--blood); }
+#predictionForm input[type="range"][data-dragging="true"] { cursor: grabbing; }
+#predictionForm input[type="range"]:focus-visible { outline: 2px solid var(--action-blue); outline-offset: 2px; border-radius: 4px; }
+#predictionForm .slider-stepper[data-empty="true"] input[type="range"]::-webkit-slider-runnable-track { height: 6px; background: var(--line); }
+#predictionForm .slider-stepper[data-empty="true"] input[type="range"]::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7px; background: transparent; }
+#predictionForm .slider-stepper[data-empty="true"] input[type="range"]::-moz-range-thumb { opacity: 0; }

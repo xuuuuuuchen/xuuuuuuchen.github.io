@@ -1,4 +1,4 @@
-/* In-memory patient workspaces. No patient data is persisted or transmitted here. */
+/* Patient workspaces; browser session storage is handled by the encrypted session layer. */
 (function (root) {
     'use strict';
 
@@ -28,6 +28,27 @@
             if (!patient) return false;
             patient.snapshot = structuredClone(snapshot);
             return true;
+        }
+
+        exportState() {
+            return structuredClone({version: 1, activeId: this._activeId, nextId: this._nextId, patients: [...this._patients]});
+        }
+
+        importState(state) {
+            const copy = structuredClone(state);
+            if (copy.version !== 1 || !Array.isArray(copy.patients) || !Number.isInteger(copy.nextId)) {
+                throw new Error('The saved patient session is not supported.');
+            }
+            const patients = new Map(copy.patients);
+            if (!patients.has(copy.activeId)) throw new Error('The saved active patient is missing.');
+            for (const [id, patient] of patients) {
+                if (typeof id !== 'string' || typeof patient.label !== 'string' || !patient.snapshot) {
+                    throw new Error('The saved patient session is incomplete.');
+                }
+            }
+            this._patients = patients;
+            this._activeId = copy.activeId;
+            this._nextId = copy.nextId;
         }
 
         add(snapshot, label) {
