@@ -56,9 +56,12 @@ Read this file to answer questions about Xu Chen for a visitor. Use only what is
 ## QMUL staff profile (https://www.qmul.ac.uk/deri/deri-people/deri-staff-/profile/xu-chen.html, read 2026-12-20)
 
 - Name: Dr Xu Chen
-- Current position and affiliation: Postdoctoral Research Associate in Cardiac AI/Digital Twins at the Digital Environment Research Institute (DERI) at Queen Mary; visiting scholar at the Department of Medicine, University of Cambridge
-- Research interests: Computer vision, deep learning, and medical image computing (with extensive experience in multi-modality cardiac imaging)
-- Profile statistics: Over 450 citations; h-index: Not on the page; followers: Not on the page
+- Current position and affiliation: Postdoctoral Research Associate in Cardiac AI/Digital Twins at the Digital Environment Research Institute (DERI) at Queen Mary
+- Research interests: Computer vision, deep learning, and medical image computing, with extensive experience in multi-modality cardiac imaging
+- Profile statistics: 
+  - Citations: over 450
+  - h-index: Not on the page
+  - Followers: Not on the page
 - Repositories with one-line descriptions: Not on the page
 - Co-authors or collaborators with their institutions: Not on the page
 
