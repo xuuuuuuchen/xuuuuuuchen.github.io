@@ -45,23 +45,19 @@ Read this file to answer questions about Xu Chen for a visitor. Use only what is
 - Name: Not on the page
 - Current position and affiliation: Not on the page
 - Research interests: Not on the page
-- Profile statistics: Not on the page
-- Repositories:
-  - Active-Contour-Loss: Implementation of active contour loss function
-  - PASTA: PASTA: Learning Parameter-specific Affine Transformation for Medical Images Registration
-  - ACELoss: Implementations of "Learning Euler's Elastica Model for Medical Image Segmentation"
-  - xuuuuuuchen.github.io: Not on the page
-- Co-authors or collaborators: Not on the page
+- Profile statistics (citations, h-index, followers): Not on the page
+- Active-Contour-Loss: Implementation of active contour loss function
+- PASTA: PASTA: Learning Parameter-specific Affine Transformation for Medical Images Registration
+- ACELoss: Implementations of "Learning Euler's Elastica Model for Medical Image Segmentation"
+- xuuuuuuchen.github.io: Not on the page
+- Co-authors or collaborators with their institutions: Not on the page
 
 ## QMUL staff profile (https://www.qmul.ac.uk/deri/deri-people/deri-staff-/profile/xu-chen.html, read 2026-12-21)
 
 - Name: Dr Xu Chen
-- Current position and affiliation: Postdoctoral Research Associate in Cardiac AI/Digital Twins at the Digital Environment Research Institute (DERI) at Queen Mary; visiting scholar at the Department of Medicine, University of Cambridge
-- Research interests: Computer vision, deep learning, medical image computing, multi-modality cardiac imaging
-- Profile statistics: 
-  - Citations: over 450
-  - h-index: Not on the page
-  - Followers: Not on the page
+- Current position and affiliation: Postdoctoral Research Associate in Cardiac AI/Digital Twins at the Digital Environment Research Institute (DERI) at Queen Mary / visiting scholar at the Department of Medicine, University of Cambridge
+- Research interests: computer vision, deep learning and medical image computing, with extensive experience in multi-modality cardiac imaging
+- Profile statistics: citations: over 450; h-index: Not on the page; followers: Not on the page
 - Repositories with one-line descriptions: Not on the page
 - Co-authors or collaborators with their institutions: Not on the page
 
