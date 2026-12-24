@@ -31,7 +31,7 @@ Read this file to answer questions about Xu Chen for a visitor. Use only what is
 - BS05 Assessment of turbulent aortic flow patterns in clinical regions of interest for durable transcatheter aortic valve implantation. Bevis, L; Karabelas, E; Rauseo, E; Khan, A; Chen, X; Burns, R; Patel, K; Bhatti, Y; Petersen, SE; Plank, G; others. BMJ Publishing Group Ltd and British Cardiovascular Society, 2025.
 - OP-4 Early intervention may reduce ultrastructural changes in descemet’s membrane in fuchs endothelial corneal dystrophy. Airaldi, Matteo; Krishna, Yamini; Chen, Xu; Levis, Hannah; Thaung, Caroline; Zheng, Yalin; Romano, Vito; Kaye, Stephen. BMJ Publishing Group Ltd, 2025.
 
-## Google Scholar profile (https://scholar.google.com/citations?user=P7YHbIEAAAAJ&hl=en&sortby=pubdate, read 2026-12-23)
+## Google Scholar profile (https://scholar.google.com/citations?user=P7YHbIEAAAAJ&hl=en&sortby=pubdate, read 2026-12-24)
 
 - Name: Xu Chen
 - Current position and affiliation: Digital Environment Research Institute, Queen Mary University of London
@@ -40,28 +40,25 @@ Read this file to answer questions about Xu Chen for a visitor. Use only what is
 - Repositories with one-line descriptions: Not on the page
 - Co-authors or collaborators with their institutions: Not on the page
 
-## GitHub profile (https://github.com/xuuuuuuchen, read 2026-12-23)
+## GitHub profile (https://github.com/xuuuuuuchen, read 2026-12-24)
 
 - Name: Not on the page
 - Current position and affiliation: Not on the page
 - Research interests: Not on the page
-- Profile statistics (citations, h-index, followers): Not on the page
-- Repositories with one-line descriptions:
+- Profile statistics: Not on the page
+- Repositories:
   - Active-Contour-Loss: Implementation of active contour loss function
   - PASTA: PASTA: Learning Parameter-specific Affine Transformation for Medical Images Registration
   - ACELoss: Implementations of "Learning Euler's Elastica Model for Medical Image Segmentation"
-  - xuuuuuuuchen.github.io: Not on the page
-- Co-authors or collaborators with their institutions: Not on the page
+  - xuuuuuuchen.github.io: Not on the page
+- Co-authors or collaborators: Not on the page
 
-## QMUL staff profile (https://www.qmul.ac.uk/deri/deri-people/deri-staff-/profile/xu-chen.html, read 2026-12-23)
+## QMUL staff profile (https://www.qmul.ac.uk/deri/deri-people/deri-staff-/profile/xu-chen.html, read 2026-12-24)
 
 - Name: Dr Xu Chen
 - Current position and affiliation: Postdoctoral Research Associate in Cardiac AI/Digital Twins at the Digital Environment Research Institute (DERI) at Queen Mary; visiting scholar at the Department of Medicine, University of Cambridge
 - Research interests: Computer vision, deep learning, medical image computing, multi-modality cardiac imaging, AI in Endovascular aneurysm repair for abdominal aortic aneurysms from X-ray scans, AI-based diagnostic tools for coronary artery disease from intravascular OCT scans, AI-based myocardial infarction detection in MRI scans
-- Profile statistics:
-  - Citations: over 450
-  - h-index: Not on the page
-  - Followers: Not on the page
+- Profile statistics: Over 450 citations; h-index: Not on the page; followers: Not on the page
 - Repositories with one-line descriptions: Not on the page
 - Co-authors or collaborators with their institutions: Not on the page
 
