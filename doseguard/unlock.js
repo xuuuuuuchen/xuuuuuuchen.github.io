@@ -23,10 +23,10 @@ async function unlock(baseKey,name,restoring=false,credential=null){
  let worker;
  try{
   const base=new URL('./',location.href).href;
-  const app=JSON.parse(new TextDecoder().decode(await decrypt(new URL('app.enc',base),baseKey)));
+  const app=JSON.parse(new TextDecoder().decode(await decrypt(new URL('app.enc?v=R57',base),baseKey)));
   status.textContent='Loading the protected model…';
-  const model=await decrypt(new URL('model.enc',base),baseKey);
-  worker=new Worker(new URL('worker.js',base));
+  const model=await decrypt(new URL('model.enc?v=R57',base),baseKey);
+  worker=new Worker(new URL('worker.js?v=R57',base));
   const ready=new Promise((resolve,reject)=>{worker.addEventListener('message',e=>{if(e.data.type==='status')status.textContent=e.data.message;if(e.data.type==='ready')resolve();if(e.data.type==='error')reject(new Error(e.data.error));});worker.addEventListener('error',e=>reject(new Error(e.message)));});
   worker.postMessage({type:'init',base,model,files:app.files,metadata:app.metadata},[model]);
   await ready;
